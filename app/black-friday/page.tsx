@@ -10,7 +10,8 @@ import BrandIcon from '@/app/components/BrandIcon'
 import YouTubeVideo from '@/app/components/YouTubeVideo'
 import { youtubeId } from '@/lib/videa'
 import AkcePopup from './AkcePopup'
-import { BF_KONEC, bfPredZacatkem } from '@/lib/black-friday'
+import { redirect } from 'next/navigation'
+import { BF_KONEC, BF_VYPNUTO, bfPredZacatkem } from '@/lib/black-friday'
 import { client, HERO_SEKCE_QUERY, VINYLOVA_PODLAHA_QUERY, PVC_PODLAHA_QUERY, KOBERCOVA_PODLAHA_QUERY, DREVENA_PODLAHA_QUERY, KONTAKT_SEKCE_QUERY, BLACK_FRIDAY_QUERY } from '@/lib/sanity'
 
 export const revalidate = 0
@@ -95,6 +96,7 @@ const PRODUKTY = [
 ]
 
 export default async function BlackFridayPage() {
+  if (BF_VYPNUTO) redirect('/')
   const data = await getData()
 
   let heroFotkaUrl: string | null = data.heroFotkaUrl || null
