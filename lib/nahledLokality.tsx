@@ -1,9 +1,8 @@
 import { ImageResponse } from 'next/og'
-import { client } from './sanity'
+import { fotkyProLokalitu } from './fotkyLokalit'
 
-// Náhledový obrázek pro sdílení stránek /lokality: Adam s cedulí (jako CeduleGrafika
-// na začátku stránky), vlevo logo a nadpis stránky. Postava se bere ze Studia
-// (Obecné nastavení → Postava na stránkách lokalit), stejně jako na stránce.
+// Náhledový obrázek pro sdílení stránek /lokality: vějíř fotek podlah s cedulí
+// (jako CeduleVejir na začátku stránky), vlevo logo a nadpis stránky.
 
 export const NAHLED_VELIKOST = { width: 1200, height: 630 }
 
@@ -21,21 +20,23 @@ async function nactiFont(vaha: number, text: string): Promise<ArrayBuffer> {
   return (await fetch(src)).arrayBuffer()
 }
 
-export async function nahledLokality(cedule: string, nadpis: string) {
-  let postava = `${WEB}/assets/adam-postava.png`
-  try {
-    const url = await client.fetch<string | null>(`*[_type == "obecneNastaveni"][0].foto.asset->url`)
-    if (url) postava = `${url}?h=1200&fm=png`
-  } catch {}
+// Vějíř fotek vpravo — stejné rozložení jako CeduleVejir na stránce (globals.css .vejir-*)
+const KARTY = [
+  { left: 668, top: 128, rotace: -16 },
+  { left: 748, top: 84, rotace: -5 },
+  { left: 836, top: 84, rotace: 6 },
+  { left: 914, top: 128, rotace: 17 },
+]
+
+// klic = adresa stránky (/lokality/…), podle ní se vyberou stejné fotky jako na stránce
+export async function nahledLokality(cedule: string, nadpis: string, klic: string) {
+  const fotky = fotkyProLokalitu(klic, 4, 400, 533)
 
   const podnadpis = 'Vinylové, PVC, kobercové i dřevěné podlahy'
   const odznak = ['Zaměření', 'zdarma!', 'do 48 hodin']
   const vsechenText = ['Pokládámeee podlahy –', nadpis, cedule.toUpperCase(), podnadpis, ...odznak].join('')
   const [cerna, tucna] = await Promise.all([nactiFont(900, vsechenText), nactiFont(600, vsechenText)])
 
-  // Rozložení pravé části odpovídá CeduleGrafika (globals.css .cedule-*): rámeček 573 × 630,
-  // postava 90 % výšky, cedule na tyči nakloněná za hlavou.
-  const X = 690
   // „Olomoucký kraj“ → OLOMOUCKÝ / KRAJ, aby se cedule vešla; dlouhá města se zalomí sama
   const radkyCedule = cedule.endsWith(' kraj') ? [cedule.slice(0, -5), 'kraj'] : [cedule]
   const png = await new ImageResponse(
@@ -57,31 +58,34 @@ export async function nahledLokality(cedule: string, nadpis: string) {
           <div style={{ display: 'flex', marginTop: 28, fontSize: 28, fontWeight: 600, color: '#3D3D3A' }}>{podnadpis}</div>
         </div>
 
-        {/* cedule na tyči — za postavou; dlouhé názvy se zalomí na 2 řádky, aby se vešly */}
-        <div style={{
-          position: 'absolute', left: X + 60, top: 57, width: 321, height: 321,
-          display: 'flex', flexDirection: 'column', alignItems: 'center',
-          transform: 'rotate(18deg)', transformOrigin: '50% 100%',
-        }}>
+        {/* vějíř čtyř fotek podlah */}
+        {KARTY.map((k, i) => (
+          <div key={i} style={{
+            position: 'absolute', left: k.left, top: k.top, width: 210, height: 280, display: 'flex',
+            border: '6px solid #FFFFFF', borderRadius: 18, overflow: 'hidden', background: '#EFEFED',
+            boxShadow: '0 12px 30px rgba(0,0,0,0.18)', transform: `rotate(${k.rotace}deg)`,
+          }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={fotky[i]} alt="" width={198} height={268} style={{ objectFit: 'cover' }} />
+          </div>
+        ))}
+
+        {/* cedule přes fotky; dlouhé názvy se zalomí na 2 řádky, aby se vešly */}
+        <div style={{ position: 'absolute', left: 640, width: 560, top: 400, display: 'flex', justifyContent: 'center' }}>
           <div style={{
             display: 'flex', background: MODRA, color: '#FFFFFF', border: '5px solid #FFFFFF', borderRadius: 12,
-            boxShadow: `0 0 0 3px ${MODRA}`, padding: '12px 22px', fontSize: Math.max(...radkyCedule.map((r) => r.length)) > 11 ? 24 : 30, fontWeight: 900, lineHeight: 1.1,
-            flexDirection: 'column', alignItems: 'center', textAlign: 'center', transform: 'rotate(-6deg)', maxWidth: 250,
+            boxShadow: `0 0 0 3px ${MODRA}`, padding: '12px 26px', fontSize: Math.max(...radkyCedule.map((r) => r.length)) > 11 ? 30 : 36, fontWeight: 900, lineHeight: 1.1,
+            flexDirection: 'column', alignItems: 'center', textAlign: 'center', transform: 'rotate(-4deg)', maxWidth: 460,
           }}>
             {radkyCedule.map((r) => <div key={r} style={{ display: 'flex' }}>{r.toUpperCase()}</div>)}
           </div>
-          <div style={{ display: 'flex', flex: 1, width: 14, marginTop: -6, background: 'linear-gradient(90deg, #9a9a96, #d8d8d4 50%, #9a9a96)', borderRadius: 3 }} />
         </div>
 
-        {/* postava */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={postava} alt="" style={{ position: 'absolute', bottom: 0, left: X + 46, height: 567 }} />
-
-        {/* oranžový odznak vpravo dole od postavy */}
+        {/* oranžový odznak vpravo nahoře */}
         <div style={{
-          position: 'absolute', left: 975, top: 420, width: 140, height: 140, borderRadius: 70, background: ORANZOVA,
+          position: 'absolute', left: 1040, top: 36, width: 140, height: 140, borderRadius: 70, background: ORANZOVA,
           color: '#FFFFFF', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-          transform: 'rotate(-8deg)',
+          transform: 'rotate(10deg)',
         }}>
           <div style={{ display: 'flex', fontSize: 21, fontWeight: 900, lineHeight: 1.05 }}>{odznak[0]}</div>
           <div style={{ display: 'flex', fontSize: 21, fontWeight: 900, lineHeight: 1.05 }}>{odznak[1]}</div>

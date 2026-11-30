@@ -13,5 +13,5 @@ export default async function Image({ params }: { params: Promise<{ kraj: string
   const kraj = getKraj((await params).kraj)
   if (!kraj) notFound()
   const texty = await nactiKraj(kraj.slug)
-  return nahledLokality(texty?.cedule || kraj.nazev, texty?.nazev || kraj.nazev)
+  return nahledLokality(texty?.cedule || kraj.nazev, texty?.nazev || kraj.nazev, `/lokality/${kraj.slug}`)
 }
