@@ -7,5 +7,5 @@ export const contentType = 'image/jpeg'
 export const revalidate = 3600
 
 export default function Image() {
-  return nahledLokality('Morava', 'Morava')
+  return nahledLokality('Morava', 'Morava', '/lokality')
 }
