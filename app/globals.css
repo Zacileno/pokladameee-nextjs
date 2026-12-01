@@ -218,7 +218,7 @@ input, select, textarea { font-family: var(--font); }
 .mapa-piny { position: absolute; inset: 0; pointer-events: none; }
 .mapa-pin { position: absolute; width: 0; height: 0; pointer-events: auto; z-index: 1; }
 .mapa-pin:hover, .mapa-pin:focus-within, .mapa-pin.otevreny { z-index: 5; }
-.mapa-pin-bod { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; border: none; padding: 0; background: rgba(21,76,134,0.3); cursor: pointer; transition: transform 0.2s; }
+.mapa-pin-bod { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; border: none; padding: 0; background: rgba(255,255,255,0.6); box-shadow: 0 2px 8px rgba(0,0,0,0.15); cursor: pointer; transition: transform 0.2s; }
 .mapa-pin-bod::after { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 2px white; }
 .mapa-pin:hover .mapa-pin-bod, .mapa-pin.otevreny .mapa-pin-bod { transform: scale(1.2); }
 .mapa-pin-bublina { position: absolute; bottom: 20px; left: 0; transform: translateX(-50%); width: max-content; max-width: 250px; background: white; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.18); padding: 14px 16px; text-align: left; opacity: 0; visibility: hidden; transition: opacity 0.15s, visibility 0.15s; }
