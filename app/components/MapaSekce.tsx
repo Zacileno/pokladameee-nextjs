@@ -23,21 +23,16 @@ export default async function MapaSekce({ uvodStranky = false }: { uvodStranky?:
   const aktivni = new Map(KRAJE.map(k => [k.mapaId, k]))
   const Nadpis = uvodStranky ? 'h1' : 'h2'
 
-  // Piny měst s recenzemi jen na /lokality (na homepage a jinde mapa zůstává bez nich).
-  // Když už některá města mají recenze (lib/mapaPiny.ts), ukážou se jen ta; jinak výběr měst,
-  // které se na mapě nepřekrývají (města jsou v lib/lokality.ts seřazená od největších).
-  const vsechnaMesta: Pin[] = uvodStranky
-    ? KRAJE.flatMap(k => k.mesta.map(m => {
+  // Piny krajských měst s recenzemi jen na /lokality (na homepage a jinde mapa zůstává bez nich).
+  // Krajské město = první město kraje v lib/lokality.ts (Ostrava, Zlín, Olomouc).
+  const piny: Pin[] = uvodStranky
+    ? KRAJE.map(k => {
+        const m = k.mesta[0]
         const [x, y] = naMapu(m.gps)
         const adresa = adresaMesta(k.slug, m.slug)
         return { slug: m.slug, nazev: nazevLokality(adresa, m.nazev), adresa, x: (x / MAPA_SIRKA) * 100, y: (y / MAPA_VYSKA) * 100, recenze: RECENZE_PINU[m.slug] }
-      }))
+      })
     : []
-  const sRecenzemi = vsechnaMesta.filter(p => p.recenze)
-  const piny = sRecenzemi.length > 0 ? sRecenzemi : vsechnaMesta.reduce<Pin[]>((vybrane, p) => {
-    const blizko = vybrane.some(v => Math.hypot((v.x - p.x) * MAPA_SIRKA, (v.y - p.y) * MAPA_VYSKA) / 100 < 48)
-    return blizko ? vybrane : [...vybrane, p]
-  }, [])
 
   return (
     <section id="kam-jezdime" className="section" style={{ background: 'white', ...(uvodStranky ? { paddingTop: 'calc(120px + var(--hlavicka-navic))' } : {}) }}>

@@ -1,5 +1,5 @@
 // Recenze k pinům na mapě /lokality (jako na zaluzieee.cz/lokality).
-// Klíč = slug města z lib/lokality.ts (např. 'pokladka-podlah-ostrava').
+// Piny jsou jen u krajských měst: pokladka-podlah-ostrava, pokladka-podlah-zlin, pokladka-podlah-olomouc.
 // Dokud město nemá recenze, bublina u pinu ukáže jen název a odkaz na stránku města.
 //
 // Příklad:
