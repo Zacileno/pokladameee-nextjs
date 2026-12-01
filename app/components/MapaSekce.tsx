@@ -4,7 +4,7 @@ import { client, MAPA_SEKCE_QUERY } from '../../lib/sanity'
 import { MAPA_KRAJE, MAPA_SIRKA, MAPA_VYSKA } from '../../lib/mapa-kraju'
 import { KRAJE, naMapu } from '../../lib/lokality'
 import { adresaKraje, adresaMesta, nazevPodleAdresy, type NazevLokality } from '../../lib/lokality-sanity'
-import { RECENZE_PINU } from '../../lib/mapaPiny'
+import { recenzeMesta } from '../../lib/mapaPiny'
 import MapaPiny, { type Pin } from './MapaPiny'
 
 // Mapa ČR — proklikatelné jsou jen kraje, kam jezdíme (hover/barvy v globals.css: .mapa-kraj*)
@@ -30,7 +30,7 @@ export default async function MapaSekce({ uvodStranky = false }: { uvodStranky?:
         const m = k.mesta[0]
         const [x, y] = naMapu(m.gps)
         const adresa = adresaMesta(k.slug, m.slug)
-        return { slug: m.slug, nazev: nazevLokality(adresa, m.nazev), adresa, x: (x / MAPA_SIRKA) * 100, y: (y / MAPA_VYSKA) * 100, recenze: RECENZE_PINU[m.slug] }
+        return { slug: m.slug, nazev: nazevLokality(adresa, m.nazev), adresa, x: (x / MAPA_SIRKA) * 100, y: (y / MAPA_VYSKA) * 100, recenze: recenzeMesta(m.slug) }
       })
     : []
 
