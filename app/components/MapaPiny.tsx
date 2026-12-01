@@ -52,7 +52,6 @@ export default function MapaPiny({ piny }: { piny: Pin[] }) {
                 </span>
               </div>
             )}
-            <a href={p.adresa} className="mapa-pin-odkaz">Pokládka podlah {p.nazev} →</a>
           </div>
         </div>
       ))}

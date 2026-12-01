@@ -231,8 +231,6 @@ input, select, textarea { font-family: var(--font); }
 .mapa-pin-hodnoceni { font-size: 28px; font-weight: 900; line-height: 1; color: var(--blue); }
 .mapa-pin-hvezdy { display: block; color: #FFB400; font-size: 15px; letter-spacing: 1px; line-height: 1.2; }
 .mapa-pin-pocet { font-size: 13px; font-weight: 800; color: var(--orange); text-decoration: underline; text-underline-offset: 2px; }
-.mapa-pin-odkaz { display: block; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--gray-100); font-size: 13px; font-weight: 700; color: var(--blue); }
-.mapa-pin-odkaz:hover { color: var(--orange); }
 
 /* ── LOKALITY (podstránka kraje) ── */
 .kraj-hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }

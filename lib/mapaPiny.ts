@@ -1,6 +1,6 @@
 // Recenze k pinům na mapě /lokality (jako na zaluzieee.cz/lokality).
 // Piny jsou jen u krajských měst: pokladka-podlah-ostrava, pokladka-podlah-zlin, pokladka-podlah-olomouc.
-// Dokud město nemá recenze, bublina u pinu ukáže jen název a odkaz na stránku města.
+// Dokud město nemá recenze, bublina u pinu ukáže jen název (jako na Žaluzieee bez prokliku na město).
 //
 // Příklad:
 // 'pokladka-podlah-ostrava': { hodnoceni: 4.9, pocet: '120+', odkaz: 'https://www.google.com/maps/place/…' },
