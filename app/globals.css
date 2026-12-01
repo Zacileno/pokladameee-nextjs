@@ -213,6 +213,27 @@ input, select, textarea { font-family: var(--font); }
 .mapa-kraje-odkazy a { font-size: 14px; font-weight: 700; color: var(--gray-700); text-decoration: underline; text-underline-offset: 3px; }
 .mapa-kraje-odkazy a:hover { color: var(--orange); }
 
+/* Piny měst s recenzemi na mapě /lokality (MapaPiny) */
+.mapa-obal { position: relative; }
+.mapa-piny { position: absolute; inset: 0; pointer-events: none; }
+.mapa-pin { position: absolute; width: 0; height: 0; pointer-events: auto; z-index: 1; }
+.mapa-pin:hover, .mapa-pin:focus-within, .mapa-pin.otevreny { z-index: 5; }
+.mapa-pin-bod { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; border: none; padding: 0; background: rgba(21,76,134,0.3); cursor: pointer; transition: transform 0.2s; }
+.mapa-pin-bod::after { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 2px white; }
+.mapa-pin:hover .mapa-pin-bod, .mapa-pin.otevreny .mapa-pin-bod { transform: scale(1.2); }
+.mapa-pin-bublina { position: absolute; bottom: 20px; left: 0; transform: translateX(-50%); width: max-content; max-width: 250px; background: white; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.18); padding: 14px 16px; text-align: left; opacity: 0; visibility: hidden; transition: opacity 0.15s, visibility 0.15s; }
+.mapa-pin-bublina::after { content: ''; position: absolute; left: 0; right: 0; bottom: -14px; height: 14px; }
+.mapa-pin.vpravo .mapa-pin-bublina { transform: translateX(calc(-100% + 32px)); }
+.mapa-pin:hover .mapa-pin-bublina, .mapa-pin:focus-within .mapa-pin-bublina, .mapa-pin.otevreny .mapa-pin-bublina { opacity: 1; visibility: visible; }
+.mapa-pin-nazev { font-size: 16px; font-weight: 800; line-height: 1.2; color: var(--black); }
+.mapa-pin-nazev span { color: var(--orange); }
+.mapa-pin-recenze { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.mapa-pin-hodnoceni { font-size: 28px; font-weight: 900; line-height: 1; color: var(--blue); }
+.mapa-pin-hvezdy { display: block; color: #FFB400; font-size: 15px; letter-spacing: 1px; line-height: 1.2; }
+.mapa-pin-pocet { font-size: 13px; font-weight: 800; color: var(--orange); text-decoration: underline; text-underline-offset: 2px; }
+.mapa-pin-odkaz { display: block; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--gray-100); font-size: 13px; font-weight: 700; color: var(--blue); }
+.mapa-pin-odkaz:hover { color: var(--orange); }
+
 /* ── LOKALITY (podstránka kraje) ── */
 .kraj-hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
 .kraj-perex p { font-size: 17px; line-height: 1.7; margin-bottom: 14px; }
@@ -655,6 +676,11 @@ a.kraj-mesto:hover { color: var(--orange); box-shadow: 0 4px 16px rgba(255,136,0
 @media (max-width: 900px) {
   /* mapa na úvodu a podstránkách: větší mapa, velké tlačítko, kraje jako dlaždice na tap */
   .mapa-svg { width: calc(100% + 16px); margin: 0 -8px; }
+  .mapa-obal { width: calc(100% + 16px); margin: 0 -8px; }
+  .mapa-obal .mapa-svg { width: 100%; margin: 0; }
+  .mapa-pin-bod { left: -12px; top: -12px; width: 24px; height: 24px; }
+  .mapa-pin-bod::after { inset: 7px; }
+  .mapa-pin-bublina { bottom: 16px; max-width: 220px; }
   .mapa-cta { display: flex; width: 100%; justify-content: center; }
   .mapa-kraje-odkazy { flex-direction: column; gap: 10px; margin-top: 20px; }
   .mapa-kraje-odkazy a { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 20px; background: var(--gray-50); border-radius: 12px; font-size: 16px; color: var(--black); text-decoration: none; }
