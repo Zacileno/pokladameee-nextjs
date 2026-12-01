@@ -30,7 +30,7 @@ const krajskeMesto = (krajSlug: string) => KRAJE.find(k => k.slug === krajSlug)?
 
 export const recenzeKraje = (krajSlug: string): RecenzePinu | undefined => {
   const mesto = krajskeMesto(krajSlug)
-  return (mesto && RECENZE_PINU[mesto]) ?? UKAZKA
+  return (mesto ? RECENZE_PINU[mesto] : undefined) ?? UKAZKA
 }
 
 export const recenzeMestaNeboKraje = (krajSlug: string, mestoSlug: string): RecenzePinu | undefined =>
