@@ -1,7 +1,7 @@
 import { defineType, defineField } from 'sanity'
 
 // Sekce s mapou „Kam jezdímeee?“ — jedna společná pro všechny stránky, kde mapa je
-// (úvodní stránka, /lokality, Podlahy na míru, stránky podlah).
+// (úvodní stránka, /lokality, Pro koho pokládámeee, stránky podlah).
 // Názvy polí jsou převzaté z jiných dokumentů schválně: Sanity počítá limit atributů
 // podle názvu pole, takže stejný název limit nezvyšuje.
 export const mapaSekceSchema = defineType({

@@ -17,15 +17,15 @@ import { client, JAK_TO_FUNGUJE_QUERY, KONTAKT_SEKCE_QUERY, CO_POKLADAME_STRANKA
 export const revalidate = 0
 
 export const metadata: Metadata = {
-  title: 'Podlahy na míru',
+  title: 'Pro koho pokládámeee',
   description: 'Pokládka podlah do bytů, rodinných domů, firem i bytových družstev v Moravskoslezském, Zlínském a Olomouckém kraji. Zaměření zdarma, odvoz staré podlahy zdarma.',
   openGraph: {
-    title: 'Podlahy na míru | pokládámeee.cz',
+    title: 'Pro koho pokládámeee | pokládámeee.cz',
     description: 'Podlahy do bytů, domů, firem i bytových družstev. Zaměříme, položíme a po sobě uklidíme.',
-    url: 'https://www.pokladameee.cz/co-pokladame',
+    url: 'https://www.pokladameee.cz/pro-koho-pokladame',
     images: SOCIAL_OBRAZEK,
   },
-  alternates: { canonical: 'https://www.pokladameee.cz/co-pokladame' },
+  alternates: { canonical: 'https://www.pokladameee.cz/pro-koho-pokladame' },
 }
 
 type RT = Parameters<typeof FormatovanyText>[0]['value']
@@ -59,7 +59,7 @@ const SKUPINY = [
     body: ['Poradíme s výběrem pro každou místnost', 'Vyrovnání podkladu a nivelace', 'Novostavby i rekonstrukce'],
   },
   {
-    id: 'firmy' as const, title: 'Firmy', emoji: '🏢', claim: 'Bez přerušení provozu', cta: 'Chci podlahu do firmy',
+    id: 'firmy' as const, title: 'Firmy a kanceláře', emoji: '🏢', claim: 'Bez přerušení provozu', cta: 'Chci podlahu do firmy',
     foto: FOTO('f8f1220e08455e64c09b07ef3937dfbf9dc24d19-4284x5712'), alt: 'Nová podlaha v zázemí Divadla loutek Ostrava',
     popis: <>Kanceláře, obchody, provozovny i školky. <strong>Práci naplánujeme tak, aby vám neomezila provoz</strong> — klidně po etapách nebo mimo otevírací dobu. Vybereme podlahu, která vydrží každodenní zátěž.</>,
     body: ['Termín podle vašeho provozu', 'Odolné zátěžové podlahy a koberce', 'Pracujeme i pro veřejné instituce'],
@@ -75,7 +75,7 @@ const SKUPINY = [
 export default async function CoPokladamePage() {
   let jakToFungujeData: any = null
   let kontaktSekce: any = null
-  // texty stránky ze Sanity (Podlahy na míru); prázdné pole = výchozí text
+  // texty stránky ze Sanity (Pro koho pokládámeee); prázdné pole = výchozí text
   let stranka: CoPokladameStranka | null = null
   try {
     ;[jakToFungujeData, kontaktSekce, stranka] = await Promise.all([
@@ -94,9 +94,9 @@ export default async function CoPokladamePage() {
           <div className="container">
             <p style={{ fontSize: 14, fontWeight: 600, marginBottom: 20 }}>
               <a href="/" style={{ color: 'var(--orange)' }}>Domů</a>
-              <span style={{ color: 'var(--gray-400)' }}> / Podlahy na míru</span>
+              <span style={{ color: 'var(--gray-400)' }}> / Pro koho pokládámeee</span>
             </p>
-            <h1 className="section-title"><FormatovanyText value={stranka?.nadpis} fallback={<>Podlahy <span>na míru</span></>} /></h1>
+            <h1 className="section-title"><FormatovanyText value={stranka?.nadpis} fallback={<>Pro koho pokládám<span>eee</span></>} /></h1>
             <p style={{ fontSize: 17, lineHeight: 1.7, maxWidth: 760, margin: '8px 0 48px' }}>
               <FormatovanyText value={stranka?.uvodText} fallback={<>
                 Novou podlahu vám položíme v <strong>bytě</strong>, <strong>rodinném domě</strong>, <strong>firmě</strong> i v celém <strong>bytovém družstvu</strong>.
