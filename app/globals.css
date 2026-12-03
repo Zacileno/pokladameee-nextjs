@@ -888,14 +888,15 @@ a.kraj-mesto:hover { color: var(--orange); box-shadow: 0 4px 16px rgba(255,136,0
 .mega-menu { position: absolute; top: 100%; left: 0; right: 0; padding-top: 8px; z-index: 101; }
 .mega-menu-panel { background: var(--white); border-radius: 12px; box-shadow: 0 18px 50px rgba(0,0,0,0.22); padding: 18px; }
 .mega-menu-karty { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.mega-menu-karta { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1.5px solid rgba(0,0,0,0.09); border-radius: 10px; color: var(--black); transition: border-color 0.15s, box-shadow 0.15s; }
+.mega-menu-karta { white-space: normal; display: flex; align-items: center; gap: 12px; padding: 10px; border: 1.5px solid rgba(0,0,0,0.09); border-radius: 10px; color: var(--black); transition: border-color 0.15s, box-shadow 0.15s; }
+.mega-menu-karta:hover strong { color: var(--orange); }
 .mega-menu-karta:hover { border-color: var(--orange); box-shadow: 0 4px 14px rgba(255,136,0,0.18); }
 .mega-menu-karta img { width: 92px; height: 68px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
-.mega-menu-karta strong { display: block; font-size: 16px; font-weight: 800; line-height: 1.15; margin-bottom: 3px; }
-.mega-menu-karta small { display: block; font-size: 12.5px; line-height: 1.35; color: var(--gray-700); }
+.mega-menu-karta strong { display: block; color: var(--black); transition: color 0.15s; font-size: 16px; font-weight: 800; line-height: 1.15; margin-bottom: 3px; }
+.mega-menu-karta small { font-weight: 500;  display: block; font-size: 12.5px; line-height: 1.35; color: var(--gray-700); }
 .mega-menu-karta em { display: inline-block; font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--white); background: var(--orange); border-radius: 20px; padding: 2px 8px; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.03em; }
 .mega-menu-pata { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--gray-100); font-size: 14px; }
-.mega-menu-pata a { color: var(--blue); font-weight: 700; }
+.mega-menu-pata a { color: var(--blue); font-weight: 700; font-size: 14px; }
 .mega-menu-pata span { color: var(--gray-700); }
 .mega-menu-pata b { color: var(--orange); }
 .mega-menu-mobil { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.85); font-weight: 600; font-size: 16px; }
