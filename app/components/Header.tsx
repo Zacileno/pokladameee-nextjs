@@ -1,6 +1,6 @@
 'use client'
 import Tlacitko from '@/app/components/Tlacitko'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import Image from 'next/image'
 import { TOP_BAR_VYSKA, zobrazitTopBar } from '@/lib/black-friday'
@@ -58,6 +58,10 @@ export default function Header({ opaque }: { opaque?: boolean }) {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [otevreno, setOtevreno] = useState<string | null>(null)
+  // menu se zavírá se zpožděním — mezi položkou a panelem je kus lišty, přes který musí myš přejet
+  const zavritCasovac = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const otevritMenu = (href: string) => { if (zavritCasovac.current) clearTimeout(zavritCasovac.current); setOtevreno(href) }
+  const zavritMenu = () => { if (zavritCasovac.current) clearTimeout(zavritCasovac.current); zavritCasovac.current = setTimeout(() => setOtevreno(null), 300) }
   const [mobilOtevreno, setMobilOtevreno] = useState<string | null>(null)
   const pathname = usePathname()
   // Nad hlavičkou je TopBar — dokud je vidět, Header sedí pod ním, po odscrollování vyjede nahoru
@@ -116,8 +120,8 @@ export default function Header({ opaque }: { opaque?: boolean }) {
             {ROZBALOVACI.map(m => (
               <div
                 key={m.href}
-                onMouseEnter={() => setOtevreno(m.href)}
-                onMouseLeave={() => setOtevreno(null)}
+                onMouseEnter={() => otevritMenu(m.href)}
+                onMouseLeave={zavritMenu}
               >
                 <a href={m.href} className={aktivni(m.href) ? 'aktivni' : ''} style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                   {m.label} <span style={{ fontSize: 12, transform: otevreno === m.href ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s', display: 'inline-block' }}>▾</span>
