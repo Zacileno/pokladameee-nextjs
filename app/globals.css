@@ -217,6 +217,25 @@ input, select, textarea { font-family: var(--font); }
 .mapa-kraje-odkazy a { font-size: 14px; font-weight: 700; color: var(--gray-700); text-decoration: underline; text-underline-offset: 3px; }
 .mapa-kraje-odkazy a:hover { color: var(--orange); }
 
+/* Piny měst s recenzemi na mapě /lokality (MapaPiny) */
+.mapa-obal { position: relative; }
+.mapa-piny { position: absolute; inset: 0; pointer-events: none; }
+.mapa-pin { position: absolute; width: 0; height: 0; pointer-events: auto; z-index: 1; }
+.mapa-pin:hover, .mapa-pin:focus-within, .mapa-pin.otevreny { z-index: 5; }
+.mapa-pin-bod { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; border: none; padding: 0; background: rgba(255,255,255,0.6); box-shadow: 0 2px 8px rgba(0,0,0,0.15); cursor: pointer; transition: transform 0.2s; }
+.mapa-pin-bod::after { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 2px white; }
+.mapa-pin:hover .mapa-pin-bod, .mapa-pin.otevreny .mapa-pin-bod { transform: scale(1.2); }
+.mapa-pin-bublina { position: absolute; bottom: 20px; left: 0; transform: translateX(-50%); width: max-content; max-width: 250px; background: white; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.18); padding: 14px 16px; text-align: left; opacity: 0; visibility: hidden; transition: opacity 0.15s, visibility 0.15s; }
+.mapa-pin-bublina::after { content: ''; position: absolute; left: 0; right: 0; bottom: -14px; height: 14px; }
+.mapa-pin.vpravo .mapa-pin-bublina { transform: translateX(calc(-100% + 32px)); }
+.mapa-pin:hover .mapa-pin-bublina, .mapa-pin:focus-within .mapa-pin-bublina, .mapa-pin.otevreny .mapa-pin-bublina { opacity: 1; visibility: visible; }
+.mapa-pin-nazev { font-size: 16px; font-weight: 800; line-height: 1.2; color: var(--black); }
+.mapa-pin-nazev span { color: var(--orange); }
+.mapa-pin-recenze { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.mapa-pin-hodnoceni { font-size: 28px; font-weight: 900; line-height: 1; color: var(--blue); }
+.mapa-pin-hvezdy { display: block; color: #FFB400; font-size: 15px; letter-spacing: 1px; line-height: 1.2; }
+.mapa-pin-pocet { font-size: 13px; font-weight: 800; color: var(--orange); text-decoration: underline; text-underline-offset: 2px; }
+
 /* ── LOKALITY (podstránka kraje) ── */
 .kraj-hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
 .kraj-perex p { font-size: 17px; line-height: 1.7; margin-bottom: 14px; }
@@ -252,6 +271,17 @@ a.kraj-mesto:hover { color: var(--orange); box-shadow: 0 4px 16px rgba(255,136,0
 .vejir-odznak { position: absolute; z-index: 4; right: 0; top: -4%; width: 132px; height: 132px; border-radius: 50%; background: var(--orange); color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; box-shadow: 0 10px 24px rgba(255,136,0,0.35); transform: rotate(10deg); }
 .vejir-odznak-text { font-size: 17px; font-weight: 900; line-height: 1.1; }
 .vejir-odznak-pill { background: white; color: var(--orange); font-size: 12px; font-weight: 800; border-radius: 999px; padding: 3px 10px; }
+.vejir-sloupec { width: 100%; max-width: 520px; margin: 0 auto; }
+
+/* Lišta s hodnocením z Googlu pod vějířem (HodnoceniLista) */
+.hodnoceni-lista { display: flex; align-items: center; justify-content: space-around; gap: 16px; margin-top: 28px; padding: 16px 20px; background: white; border: 1px solid var(--gray-100); border-radius: 14px; box-shadow: 0 4px 16px rgba(0,0,0,0.05); }
+.hodnoceni-lista-google { display: flex; flex-direction: column; align-items: flex-start; line-height: 1; }
+.hodnoceni-lista-logo { font-family: Arial, Helvetica, sans-serif; font-size: 30px; font-weight: 700; letter-spacing: -1px; }
+.hodnoceni-lista-male-hvezdy { margin-top: 2px; font-size: 11px; letter-spacing: 1px; color: #FBBC05; }
+.hodnoceni-lista-male-hvezdy span { font-size: 10px; letter-spacing: 0; color: var(--gray-400); }
+.hodnoceni-lista-skore { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 800; color: var(--black); }
+.hodnoceni-lista-hvezdy { font-size: 20px; letter-spacing: 1px; color: #FFB400; }
+.hodnoceni-lista-pocet { font-size: 17px; font-weight: 700; color: var(--orange); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ── FOOTER ── */
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.1); }
@@ -618,6 +648,11 @@ a.kraj-mesto:hover { color: var(--orange); box-shadow: 0 4px 16px rgba(255,136,0
 @media (max-width: 900px) {
   /* mapa na úvodu a podstránkách: větší mapa, velké tlačítko, kraje jako dlaždice na tap */
   .mapa-svg { width: calc(100% + 16px); margin: 0 -8px; }
+  .mapa-obal { width: calc(100% + 16px); margin: 0 -8px; }
+  .mapa-obal .mapa-svg { width: 100%; margin: 0; }
+  .mapa-pin-bod { left: -12px; top: -12px; width: 24px; height: 24px; }
+  .mapa-pin-bod::after { inset: 7px; }
+  .mapa-pin-bublina { bottom: 16px; max-width: 220px; }
   .mapa-cta { display: flex; width: 100%; justify-content: center; }
   .mapa-kraje-odkazy { flex-direction: column; gap: 10px; margin-top: 20px; }
   .mapa-kraje-odkazy a { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 20px; background: var(--gray-50); border-radius: 12px; font-size: 16px; color: var(--black); text-decoration: none; }
@@ -628,7 +663,13 @@ a.kraj-mesto:hover { color: var(--orange); box-shadow: 0 4px 16px rgba(255,136,0
   .kraj-hero-text { display: contents; }
   .kraj-hero-grid h1 { order: 1; margin-bottom: 8px !important; }
   .kraj-hero-grid .cedule-grafika { order: 2; max-width: 300px; margin-bottom: 24px; }
-  .kraj-hero-grid .vejir { order: 2; width: 90%; max-width: 400px; margin: 8px auto 32px; }
+  .kraj-hero-grid .vejir-sloupec { order: 2; margin-bottom: 32px; }
+  .kraj-hero-grid .vejir { width: 90%; max-width: 400px; margin: 8px auto 0; }
+  .hodnoceni-lista { gap: 10px; margin-top: 20px; padding: 12px 14px; }
+  .hodnoceni-lista-logo { font-size: 22px; }
+  .hodnoceni-lista-skore { font-size: 18px; gap: 6px; }
+  .hodnoceni-lista-hvezdy { font-size: 15px; }
+  .hodnoceni-lista-pocet { font-size: 14px; }
   .vejir-karta { border-width: 4px; border-radius: 12px; }
   .vejir-cedule span { border-width: 4px; padding: 10px 18px; }
   .vejir-odznak { width: 96px; height: 96px; gap: 5px; }

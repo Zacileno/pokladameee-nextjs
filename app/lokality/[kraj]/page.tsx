@@ -15,6 +15,7 @@ import SluzbySekce from '../../components/SluzbySekce'
 import ReferenceSekce from '../../components/ReferenceSekce'
 import KontaktSekce from '../../components/KontaktSekce'
 import CeduleVejir from '../../components/CeduleVejir'
+import { recenzeKraje } from '../../../lib/mapaPiny'
 import FormatovanyText from '../../components/FormatovanyText'
 import FormatovaneOdstavce from '../../components/FormatovaneOdstavce'
 
@@ -97,7 +98,7 @@ export default async function KrajPage({ params }: { params: Promise<{ kraj: str
                 </div>
                 <a href="#kontakt" className="btn-primary kraj-cta" style={{ marginTop: 32, padding: '16px 32px' }}><Tlacitko klic="lokalityZamereni" fallback="Chci zaměření zdarma" /></a>
               </div>
-              <CeduleVejir text={texty?.cedule || kraj.nazev} klic={adresaKraje(kraj.slug)} />
+              <CeduleVejir text={texty?.cedule || kraj.nazev} klic={adresaKraje(kraj.slug)} recenze={recenzeKraje(kraj.slug)} />
             </div>
 
             {/* MĚSTA — proklik na podstránku města */}

@@ -2,8 +2,10 @@ import Tlacitko from '@/app/components/Tlacitko'
 import FormatovanyText from './FormatovanyText'
 import { client, MAPA_SEKCE_QUERY } from '../../lib/sanity'
 import { MAPA_KRAJE, MAPA_SIRKA, MAPA_VYSKA } from '../../lib/mapa-kraju'
-import { KRAJE } from '../../lib/lokality'
-import { adresaKraje, nazevPodleAdresy, type NazevLokality } from '../../lib/lokality-sanity'
+import { KRAJE, naMapu } from '../../lib/lokality'
+import { adresaKraje, adresaMesta, nazevPodleAdresy, type NazevLokality } from '../../lib/lokality-sanity'
+import { recenzeMesta } from '../../lib/mapaPiny'
+import MapaPiny, { type Pin } from './MapaPiny'
 
 // Mapa ČR — proklikatelné jsou jen kraje, kam jezdíme (hover/barvy v globals.css: .mapa-kraj*)
 // uvodStranky: na /lokality je mapa první sekcí — odsazení pod hlavičku, drobečková navigace a H1.
@@ -21,6 +23,17 @@ export default async function MapaSekce({ uvodStranky = false }: { uvodStranky?:
   const aktivni = new Map(KRAJE.map(k => [k.mapaId, k]))
   const Nadpis = uvodStranky ? 'h1' : 'h2'
 
+  // Piny krajských měst s recenzemi jen na /lokality (na homepage a jinde mapa zůstává bez nich).
+  // Krajské město = první město kraje v lib/lokality.ts (Ostrava, Zlín, Olomouc).
+  const piny: Pin[] = uvodStranky
+    ? KRAJE.map(k => {
+        const m = k.mesta[0]
+        const [x, y] = naMapu(m.gps)
+        const adresa = adresaMesta(k.slug, m.slug)
+        return { slug: m.slug, nazev: nazevLokality(adresa, m.nazev), adresa, x: (x / MAPA_SIRKA) * 100, y: (y / MAPA_VYSKA) * 100, recenze: recenzeMesta(m.slug) }
+      })
+    : []
+
   return (
     <section id="kam-jezdime" className="section" style={{ background: 'white', ...(uvodStranky ? { paddingTop: 'calc(120px + var(--hlavicka-navic))' } : {}) }}>
       <div className="container">
@@ -31,6 +44,7 @@ export default async function MapaSekce({ uvodStranky = false }: { uvodStranky?:
           </p>
         )}
         <div className="mapa-grid">
+          <div className="mapa-obal">
           <svg viewBox={`0 0 ${MAPA_SIRKA} ${MAPA_VYSKA}`} className="mapa-svg" role="img" aria-label="Mapa krajů, kde pokládáme podlahy">
             {MAPA_KRAJE.filter(k => !aktivni.has(k.id)).map(k => (
               <path key={k.id} d={k.d} className="mapa-kraj" fillRule="evenodd" />
@@ -44,6 +58,8 @@ export default async function MapaSekce({ uvodStranky = false }: { uvodStranky?:
               )
             })}
           </svg>
+            {piny.length > 0 && <MapaPiny piny={piny} />}
+          </div>
 
           <div style={{ textAlign: 'center' }}>
             <Nadpis className="section-title"><FormatovanyText value={data?.nadpisText} fallback={<>Kam jezdím<span>eee</span>?</>} /></Nadpis>

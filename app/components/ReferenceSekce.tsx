@@ -7,8 +7,8 @@ import RecenzeSlider, { type Recenze } from './RecenzeSlider'
 export const revalidate = 60
 
 // Google profil „Pokládámeee - Ostrava" — hodnocení a počet recenzí aktualizovat ručně
-const GOOGLE_HODNOCENI = 4.8
-const GOOGLE_POCET_RECENZI = 34
+const GOOGLE_HODNOCENI = 4.6
+const GOOGLE_POCET_RECENZI = 32
 const GOOGLE_PROFIL_URL = 'https://maps.google.com/?cid=8576817033522695571'
 
 const FALLBACK: Recenze[] = [
