@@ -13,22 +13,27 @@ const TelefonIkona = () => (
   </svg>
 )
 
-const SLUZBY_LINKS: [string, string][] = [
-  ['/sluzby/vinylova-podlaha', 'Vinylové podlahy'],
-  ['/sluzby/pvc-podlaha', 'PVC podlahy'],
-  ['/sluzby/drevena-podlaha', 'Dřevěné podlahy'],
-  ['/sluzby/koberce', 'Koberce'],
+// náhledové fotky v rozbalovacím menu (Sanity CDN, oříznuté na 184×136)
+const nahled = (soubor: string) => `https://cdn.sanity.io/images/8cvsenqb/production/${soubor}?w=184&h=136&fit=crop&auto=format`
+
+type MenuPolozka = { href: string; label: string; claim: string; foto: string; stitek?: string }
+
+const SLUZBY_LINKS: MenuPolozka[] = [
+  { href: '/sluzby/vinylova-podlaha', label: 'Vinylové podlahy', claim: 'Odolné a voděodolné. Dodáme i položíme.', foto: nahled('22ad582e01a613a73ccc5dd14193fe83fa3f5601-1536x1024.webp'), stitek: 'Nejoblíbenější' },
+  { href: '/sluzby/pvc-podlaha', label: 'PVC podlahy', claim: 'Praktické a cenově dostupné. Pokládka v ceně.', foto: nahled('b51fe7bb57e1bf83d1e2f7523230511f3633792c-1536x1024.webp') },
+  { href: '/sluzby/drevena-podlaha', label: 'Dřevěné podlahy', claim: 'Přírodní a nadčasové. Od výběru po pokládku.', foto: nahled('1bcd89236c28bf04f39324688a44e01087457c74-1536x1024.webp') },
+  { href: '/sluzby/koberce', label: 'Koberce', claim: 'Teplo a ticho v každé místnosti. Položíme.', foto: nahled('cf74fe43317a68e2023217f7ef1dee05c2d04805-5712x3213.webp') },
 ]
 
-const CO_POKLADAME_LINKS: [string, string][] = [
-  ['/pro-koho-pokladame#byty', 'Byty'],
-  ['/pro-koho-pokladame#domy', 'Rodinné domy'],
-  ['/pro-koho-pokladame#firmy', 'Firmy a kanceláře'],
-  ['/pro-koho-pokladame#druzstva', 'Bytová družstva a SVJ'],
+const CO_POKLADAME_LINKS: MenuPolozka[] = [
+  { href: '/pro-koho-pokladame#byty', label: 'Byty', claim: 'Rychle a čistě, často za jeden den', foto: nahled('8f969172fe028ebea9dd69e99901ffe35e86533d-5712x4284.jpg') },
+  { href: '/pro-koho-pokladame#domy', label: 'Rodinné domy', claim: 'Patro i celý dům', foto: nahled('fde870bd40794f73f8a532a8ad29ceb69d7093d5-1500x2000.jpg') },
+  { href: '/pro-koho-pokladame#firmy', label: 'Firmy a kanceláře', claim: 'Minimální přerušení provozu', foto: nahled('f8f1220e08455e64c09b07ef3937dfbf9dc24d19-4284x5712.jpg') },
+  { href: '/pro-koho-pokladame#druzstva', label: 'Bytová družstva a SVJ', claim: 'Kompletně a v termínu', foto: '/realizace/koberec-koprivnice-schody.jpg' },
 ]
 
-// položky s vysouvací nabídkou — na počítači při najetí myší, na mobilu po kliknutí
-const ROZBALOVACI: { href: string; label: React.ReactNode; vse: string; links: [string, string][] }[] = [
+// položky s vysouvací nabídkou — na počítači při najetí myší (panel s kartami jako Malujemeee/Žaluzieee), na mobilu po kliknutí
+const ROZBALOVACI: { href: string; label: React.ReactNode; vse: string; links: MenuPolozka[] }[] = [
   { href: '/sluzby', label: <span>Co pokládám<span style={{ color: 'var(--orange)' }}>eee</span></span>, vse: 'Všechny typy podlah', links: SLUZBY_LINKS },
   { href: '/pro-koho-pokladame', label: <span>Pro koho pokládám<span style={{ color: 'var(--orange)' }}>eee</span></span>, vse: 'Pro koho pokládámeee — přehled', links: CO_POKLADAME_LINKS },
 ]
@@ -106,12 +111,11 @@ export default function Header({ opaque }: { opaque?: boolean }) {
 
       {/* 2. řádek — hlavní menu v zaobleném pruhu, vpravo tlačítko a telefon */}
       <div className="container desk-nav">
-        <div className="hlavicka-lista">
+        <div className="hlavicka-lista" style={{ position: 'relative' }}>
           <nav className="hlavicka-hlavni">
             {ROZBALOVACI.map(m => (
               <div
                 key={m.href}
-                style={{ position: 'relative' }}
                 onMouseEnter={() => setOtevreno(m.href)}
                 onMouseLeave={() => setOtevreno(null)}
               >
@@ -119,15 +123,26 @@ export default function Header({ opaque }: { opaque?: boolean }) {
                   {m.label} <span style={{ fontSize: 12, transform: otevreno === m.href ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s', display: 'inline-block' }}>▾</span>
                 </a>
                 {otevreno === m.href && (
-                  <div style={{ position: 'absolute', top: '100%', left: 0, paddingTop: 12, minWidth: 220 }}>
-                    <div style={{ background: 'white', borderRadius: 10, boxShadow: '0 12px 32px rgba(0,0,0,0.18)', padding: 8, display: 'flex', flexDirection: 'column' }}>
-                      {m.links.map(([href, label]) => (
-                        <a key={href} href={href} onClick={() => setOtevreno(null)} style={{ color: 'var(--gray-700)', fontWeight: 600, fontSize: 14.5, padding: '10px 14px', borderRadius: 6, whiteSpace: 'nowrap', transition: 'background 0.15s, color 0.15s' }}
-                          onMouseEnter={e => { e.currentTarget.style.background = 'var(--gray-50)'; e.currentTarget.style.color = 'var(--orange)' }}
-                          onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'var(--gray-700)' }}>
-                          {label}
-                        </a>
-                      ))}
+                  // panel přes celou šířku lišty; horní padding je „můstek“, aby se menu při přejetí myší nezavřelo
+                  <div className="mega-menu">
+                    <div className="mega-menu-panel">
+                      <div className="mega-menu-karty">
+                        {m.links.map(p => (
+                          <a key={p.href} href={p.href} onClick={() => setOtevreno(null)} className="mega-menu-karta">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={p.foto} alt="" width={92} height={68} loading="lazy" />
+                            <span>
+                              {p.stitek && <em>{p.stitek}</em>}
+                              <strong>{p.label}</strong>
+                              <small>{p.claim}</small>
+                            </span>
+                          </a>
+                        ))}
+                      </div>
+                      <div className="mega-menu-pata">
+                        <a href={m.href} onClick={() => setOtevreno(null)}>{m.vse} →</a>
+                        <span>Zaměření zdarma · Dodání <b>+</b> pokládka · Odvoz staré podlahy</span>
+                      </div>
                     </div>
                   </div>
                 )}
@@ -158,8 +173,12 @@ export default function Header({ opaque }: { opaque?: boolean }) {
               {mobilOtevreno === m.href && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 16, paddingLeft: 16 }}>
                   <a href={m.href} onClick={() => setMenuOpen(false)} style={{ color: 'rgba(255,255,255,0.85)', fontWeight: 600, fontSize: 16 }}>{m.vse}</a>
-                  {m.links.map(([href, label]) => (
-                    <a key={href} href={href} onClick={() => setMenuOpen(false)} style={{ color: 'rgba(255,255,255,0.85)', fontWeight: 600, fontSize: 16 }}>{label}</a>
+                  {m.links.map(p => (
+                    <a key={p.href} href={p.href} onClick={() => setMenuOpen(false)} className="mega-menu-mobil">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={p.foto} alt="" width={64} height={48} loading="lazy" />
+                      {p.label}
+                    </a>
                   ))}
                 </div>
               )}
