@@ -1,7 +1,7 @@
 import { defineType, defineField } from 'sanity'
 import { videaSekcePole, videaSkupina } from './objects/videaSekce'
 
-// Texty stránky /co-pokladame — prázdné pole = na webu zůstane výchozí text.
+// Texty stránky /pro-koho-pokladame — prázdné pole = na webu zůstane výchozí text.
 const text = (name: string, title: string, group: string) =>
   defineField({ name, title, type: 'formatovanyText', group })
 
@@ -32,7 +32,7 @@ const skupina = (name: string, title: string) =>
 
 export const coPokladameStrankaSchema = defineType({
   name: 'coPokladameStranka',
-  title: 'Podlahy na míru',
+  title: 'Pro koho pokládámeee',
   type: 'document',
   groups: [
     { name: 'uvod', title: 'Úvod', default: true },
@@ -44,10 +44,10 @@ export const coPokladameStrankaSchema = defineType({
     text('uvodText', 'Úvodní text', 'uvod'),
     skupina('byty', 'Byty'),
     skupina('domy', 'Rodinné domy'),
-    skupina('firmy', 'Firmy'),
+    skupina('firmy', 'Firmy a kanceláře'),
     skupina('druzstva', 'Bytová družstva a SVJ'),
     text('odkazRealizace', 'Text odkazu na realizace (u všech skupin)', 'skupiny'),
     videaSekcePole,
   ],
-  preview: { prepare: () => ({ title: 'Podlahy na míru' }) },
+  preview: { prepare: () => ({ title: 'Pro koho pokládámeee' }) },
 })

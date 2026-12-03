@@ -550,7 +550,7 @@ a.kraj-mesto:hover { color: var(--orange); box-shadow: 0 4px 16px rgba(255,136,0
   .kroky-grid { grid-template-columns: 1fr; }
 }
 
-/* === CO POKLÁDÁME (app/co-pokladame) === */
+/* === CO POKLÁDÁME (app/pro-koho-pokladame) === */
 .cp-dlazdice-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .cp-dlazdice { display: flex; flex-direction: column; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.12); transition: transform 0.2s, box-shadow 0.2s; }
 .cp-dlazdice:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,0,0,0.18); }

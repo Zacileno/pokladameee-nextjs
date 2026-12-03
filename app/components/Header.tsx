@@ -14,23 +14,23 @@ const TelefonIkona = () => (
 )
 
 const SLUZBY_LINKS: [string, string][] = [
-  ['/sluzby/vinylova-podlaha', 'Vinylová podlaha'],
-  ['/sluzby/pvc-podlaha', 'PVC podlaha'],
-  ['/sluzby/drevena-podlaha', 'Dřevěná podlaha'],
+  ['/sluzby/vinylova-podlaha', 'Vinylové podlahy'],
+  ['/sluzby/pvc-podlaha', 'PVC podlahy'],
+  ['/sluzby/drevena-podlaha', 'Dřevěné podlahy'],
   ['/sluzby/koberce', 'Koberce'],
 ]
 
 const CO_POKLADAME_LINKS: [string, string][] = [
-  ['/co-pokladame#byty', 'Byty'],
-  ['/co-pokladame#domy', 'Rodinné domy'],
-  ['/co-pokladame#firmy', 'Firmy'],
-  ['/co-pokladame#druzstva', 'Bytová družstva a SVJ'],
+  ['/pro-koho-pokladame#byty', 'Byty'],
+  ['/pro-koho-pokladame#domy', 'Rodinné domy'],
+  ['/pro-koho-pokladame#firmy', 'Firmy a kanceláře'],
+  ['/pro-koho-pokladame#druzstva', 'Bytová družstva a SVJ'],
 ]
 
 // položky s vysouvací nabídkou — na počítači při najetí myší, na mobilu po kliknutí
 const ROZBALOVACI: { href: string; label: React.ReactNode; vse: string; links: [string, string][] }[] = [
   { href: '/sluzby', label: <span>Co pokládám<span style={{ color: 'var(--orange)' }}>eee</span></span>, vse: 'Všechny typy podlah', links: SLUZBY_LINKS },
-  { href: '/co-pokladame', label: 'Podlahy na míru', vse: 'Podlahy na míru — přehled', links: CO_POKLADAME_LINKS },
+  { href: '/pro-koho-pokladame', label: <span>Pro koho pokládám<span style={{ color: 'var(--orange)' }}>eee</span></span>, vse: 'Pro koho pokládámeee — přehled', links: CO_POKLADAME_LINKS },
 ]
 
 // hlavní menu (velký pruh) a vedlejší odkazy (malé, vpravo nahoře)

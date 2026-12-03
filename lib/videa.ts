@@ -47,7 +47,7 @@ export const SHORTS_JAK_PRACUJEME: KratkeVideo[] = [
   { id: 'nb5pNlozjr8', nazev: 'Jak vypadá podlaha po realizaci?', snimek: 'sd1' },
 ]
 
-// rady k výběru podlahy (Časté dotazy, Podlahy na míru)
+// rady k výběru podlahy (Časté dotazy, Pro koho pokládámeee)
 export const SHORTS_VYBER_PODLAHY: KratkeVideo[] = []
 
 // vinyl a údržba

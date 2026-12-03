@@ -21,6 +21,12 @@ const nextConfig: NextConfig = {
         destination: '/kariera/podlahar-vinylove-podlahy-msk',
         permanent: true,
       },
+      {
+        // „Podlahy na míru“ přejmenováno na „Pro koho pokládámeee“ (2026-12-03)
+        source: '/co-pokladame',
+        destination: '/pro-koho-pokladame',
+        permanent: true,
+      },
     ]
   },
   async headers() {
