@@ -95,7 +95,7 @@ input, select, textarea { font-family: var(--font); }
 .hero-sluzby-grid > div:last-child img { min-height: 460px !important; }
 
 /* ── SLUŽBY PŘEHLED ── */
-.sluzby-prehled-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.sluzby-prehled-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .sluzby-prehled-karta { position: relative; display: block; aspect-ratio: 4/5; border-radius: 16px; overflow: hidden; text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; }
 .sluzby-prehled-karta:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.18); }
 .sluzby-prehled-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.15) 45%, transparent 70%); }
@@ -409,7 +409,7 @@ a.kraj-mesto:hover { color: var(--orange); box-shadow: 0 4px 16px rgba(255,136,0
 
 .kariera-kultura-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -425,14 +425,14 @@ a.kraj-mesto:hover { color: var(--orange); box-shadow: 0 4px 16px rgba(255,136,0
 @media (max-width: 900px) {
   .kariera-benefity-grid { grid-template-columns: repeat(3, 1fr); }
   .kariera-filozofie-grid { grid-template-columns: 1fr; }
-  .kariera-kultura-grid { grid-template-columns: repeat(2, 1fr); }
+  .kariera-kultura-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kariera-filtry { display: none; }
   .kariera-filtry-mobile { display: block; width: 100%; padding: 10px 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; }
   .kariera-form-grid-2col { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 480px) {
-  .kariera-benefity-grid { grid-template-columns: repeat(2, 1fr); }
+  .kariera-benefity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kariera-kultura-grid { grid-template-columns: 1fr; }
 }
 
@@ -455,7 +455,7 @@ a.kraj-mesto:hover { color: var(--orange); box-shadow: 0 4px 16px rgba(255,136,0
 .bf-video-placeholder { aspect-ratio: 16/9; border-radius: 16px; background: var(--gray-100); color: var(--gray-400); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
 
 .bf-sleva-badge { position: absolute; top: 16px; left: 16px; z-index: 1; display: flex; align-items: center; justify-content: center; min-width: 72px; height: 72px; padding: 0 10px; border-radius: 100px; background: var(--orange); color: white; font-weight: 900; font-size: 20px; box-shadow: 0 6px 16px rgba(0,0,0,0.2); }
-.bf-zdarma-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 720px; margin: 0 auto; }
+.bf-zdarma-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 720px; margin: 0 auto; }
 
 @media (max-width: 900px) {
   .top-bar { font-size: 15px; }
@@ -530,7 +530,7 @@ a.kraj-mesto:hover { color: var(--orange); box-shadow: 0 4px 16px rgba(255,136,0
 
 /* === JAK TO FUNGUJE (kroky) === */
 
-.kroky-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 24px; }
+.kroky-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
 .krok-karta { position: relative; background: white; border-radius: 16px; padding: 36px 28px 32px; box-shadow: 0 12px 32px rgba(0,0,0,0.18); transition: transform 0.2s; }
 .krok-karta:hover { transform: translateY(-6px); }
 .krok-cislo { position: absolute; top: -22px; left: 28px; width: 52px; height: 52px; border-radius: 50%; background: var(--orange); color: white; font-weight: 900; font-size: 22px; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(0,0,0,0.2); }
@@ -543,7 +543,7 @@ a.kraj-mesto:hover { color: var(--orange); box-shadow: 0 4px 16px rgba(255,136,0
 .postup-kroky .krok-karta h3 { font-size: 20px; }
 
 @media (max-width: 1199px) {
-  .kroky-grid { grid-template-columns: repeat(2, 1fr); }
+  .kroky-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 480px) {
@@ -551,7 +551,7 @@ a.kraj-mesto:hover { color: var(--orange); box-shadow: 0 4px 16px rgba(255,136,0
 }
 
 /* === CO POKLÁDÁME (app/pro-koho-pokladame) === */
-.cp-dlazdice-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.cp-dlazdice-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .cp-dlazdice { display: flex; flex-direction: column; background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.12); transition: transform 0.2s, box-shadow 0.2s; }
 .cp-dlazdice:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(0,0,0,0.18); }
 .cp-dlazdice-foto { position: relative; aspect-ratio: 4 / 3; }
@@ -568,7 +568,7 @@ a.kraj-mesto:hover { color: var(--orange); box-shadow: 0 4px 16px rgba(255,136,0
 .cp-blok-body li { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; color: var(--gray-700); }
 .cp-blok-tlacitka { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
 .cp-blok-odkaz { color: var(--blue); font-weight: 700; font-size: 15px; text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 1199px) { .cp-dlazdice-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1199px) { .cp-dlazdice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
   .cp-blok { grid-template-columns: 1fr; gap: 28px; }
   .cp-blok-obraceny .cp-blok-foto { order: 0; }
@@ -595,7 +595,7 @@ a.kraj-mesto:hover { color: var(--orange); box-shadow: 0 4px 16px rgba(255,136,0
 .onas-cislo { background: var(--blue); color: white; border-radius: 16px; padding: 24px 28px; }
 .onas-cislo strong { display: block; font-size: 40px; font-weight: 900; color: var(--orange); line-height: 1.1; }
 .onas-cislo span { font-size: 15px; color: rgba(255,255,255,0.8); }
-.onas-hodnoty { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.onas-hodnoty { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .onas-hodnota { display: flex; gap: 20px; align-items: flex-start; background: white; border-radius: 16px; padding: 32px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
 .onas-hodnota h3 { font-size: 21px; font-weight: 800; margin-bottom: 10px; line-height: 1.25; }
 .onas-hodnota h3 span { color: var(--orange); }
@@ -612,7 +612,7 @@ a.kraj-mesto:hover { color: var(--orange); box-shadow: 0 4px 16px rgba(255,136,0
   .onas-hero { min-height: 0; }
   .onas-pribeh, .onas-poradime { grid-template-columns: 1fr; gap: 32px; }
   .onas-hodnoty { grid-template-columns: 1fr; }
-  .onas-zasady { grid-template-columns: repeat(2, 1fr); }
+  .onas-zasady { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .onas-poradime-foto { aspect-ratio: 4 / 3; }
 }
 @media (max-width: 480px) {
@@ -677,7 +677,7 @@ a.kraj-mesto:hover { color: var(--orange); box-shadow: 0 4px 16px rgba(255,136,0
   .insp-hero-grid .btn-primary { display: table; margin: 8px auto 0; }
 
   /* kariéra — benefity po dvou vedle sebe */
-  .kariera-benefity-grid { grid-template-columns: repeat(2, 1fr); }
+  .kariera-benefity-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ── MAPA + LOKALITY: mobil (vzor žaluzieee / malujemeee) ── */
@@ -887,8 +887,8 @@ a.kraj-mesto:hover { color: var(--orange); box-shadow: 0 4px 16px rgba(255,136,0
 /* === ROZBALOVACÍ MENU S FOTKAMI (Header, podle Malujemeee/Žaluzieee) === */
 .mega-menu { position: absolute; top: 100%; left: 0; right: 0; padding-top: 8px; z-index: 101; }
 .mega-menu-panel { background: var(--white); border-radius: 12px; box-shadow: 0 18px 50px rgba(0,0,0,0.22); padding: 18px; }
-.mega-menu-karty { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.mega-menu-karta { white-space: normal; display: flex; align-items: center; gap: 12px; padding: 10px; border: 1.5px solid rgba(0,0,0,0.09); border-radius: 10px; color: var(--black); transition: border-color 0.15s, box-shadow 0.15s; }
+.mega-menu-karty { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.desk-nav .mega-menu-karta, .mega-menu-karta { white-space: normal; display: flex; align-items: center; gap: 12px; padding: 10px; border: 1.5px solid rgba(0,0,0,0.09); border-radius: 10px; color: var(--black); transition: border-color 0.15s, box-shadow 0.15s; }
 .mega-menu-karta:hover strong { color: var(--orange); }
 .mega-menu-karta:hover { border-color: var(--orange); box-shadow: 0 4px 14px rgba(255,136,0,0.18); }
 .mega-menu-karta img { width: 92px; height: 68px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
@@ -901,4 +901,4 @@ a.kraj-mesto:hover { color: var(--orange); box-shadow: 0 4px 16px rgba(255,136,0
 .mega-menu-pata b { color: var(--orange); }
 .mega-menu-mobil { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.85); font-weight: 600; font-size: 16px; }
 .mega-menu-mobil img { width: 64px; height: 48px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
-@media (max-width: 1100px) { .mega-menu-karty { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1100px) { .mega-menu-karty { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
