@@ -17,23 +17,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        // Kariéra přesunuta na rostemeee.cz jako u ostatních webů eee group (2026-12-08)
-        source: '/kariera/pokladac-vinylove-podlahy-msk',
-        destination: 'https://www.rostemeee.cz/pozice/podlahar-vinylove-podlahy-msk',
-        permanent: true,
-      },
-      {
-        source: '/kariera',
-        destination: 'https://www.rostemeee.cz/',
-        permanent: true,
-      },
-      {
-        // Detail pozice má na rostemeee.cz stejný slug: /kariera/<slug> -> /pozice/<slug>
-        source: '/kariera/:slug',
-        destination: 'https://www.rostemeee.cz/pozice/:slug',
-        permanent: true,
-      },
-      {
         // „Podlahy na míru“ přejmenováno na „Pro koho pokládámeee“ (2026-12-03)
         source: '/co-pokladame',
         destination: '/pro-koho-pokladame',

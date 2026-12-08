@@ -40,6 +40,18 @@ export default defineConfig({
   basePath: '/studio',
   projectId: '8cvsenqb',
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || 'production',
-  plugins: [structureTool(), visionTool()],
+  plugins: [
+    structureTool({
+      // Pozice se od 2026-12-08 spravují jen na rostemeee.cz, proto jsou tady skryté
+      structure: (S) =>
+        S.list()
+          .title('Content')
+          .items(S.documentTypeListItems().filter((item) => item.getId() !== 'karierniPozice')),
+    }),
+    visionTool(),
+  ],
+  document: {
+    newDocumentOptions: (prev) => prev.filter((item) => item.templateId !== 'karierniPozice'),
+  },
   schema: { types: [akceSchema, blackFridaySchema, inspiraceSchema, inspiraceStrankaSchema, referenceSchema, projektSchema, heroSekceSchema, heroIkonkySchema, sluzbySekceSchema, jakToFungujeSchema, procNasVybratSchema, rodinaZnacekSchema, obecneNastaveniSchema, kontaktSekceSchema, mapaSekceSchema, vinylovaPodlahaSchema, pvcPodlahaSchema, kobercovaPodlahaSchema, drevenaPodlahaSchema, karieraStrankaSchema, karierniPoziceSchema, blogStrankaSchema, blogPostSchema, sluzbyStrankaSchema, coPokladameStrankaSchema, faqStrankaSchema, prubehRealizaceStrankaSchema, lokalityStrankaSchema, lokalitaKrajSchema, lokalitaMestoSchema, formatovanyTextSchema, formatovaneOdstavceSchema, kratkeVideoSchema, videaSekceSchema, uvodVideaSchema] },
 })
