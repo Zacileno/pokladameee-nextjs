@@ -17,11 +17,6 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: '/kariera/pokladac-vinylove-podlahy-msk',
-        destination: '/kariera/podlahar-vinylove-podlahy-msk',
-        permanent: true,
-      },
-      {
         // „Podlahy na míru“ přejmenováno na „Pro koho pokládámeee“ (2026-12-03)
         source: '/co-pokladame',
         destination: '/pro-koho-pokladame',
