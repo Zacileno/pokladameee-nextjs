@@ -14,7 +14,7 @@ export const akce20Schema = defineType({
   ],
   fields: [
     defineField({ name: 'zacatekAkce', title: 'Začátek akce (datum a čas, nepovinné)', description: 'Když je vyplněný, odpočet do té doby ukazuje „Akce začíná za“.', type: 'datetime', group: 'hero' }),
-    defineField({ name: 'konecAkce', title: 'Konec akce (datum a čas, nepovinné)', description: 'Když je vyplněný, v hero běží odpočet do konce akce. Prázdné = bez odpočtu.', type: 'datetime', group: 'hero' }),
+    defineField({ name: 'konecAkce', title: 'Konec akce (datum a čas)', description: 'Do tohoto okamžiku běží odpočet. Prázdné = výchozí datum v kódu.', type: 'datetime', group: 'hero' }),
     defineField({ name: 'heroBadge', title: 'Hero — badge (nad nadpisem)', type: 'formatovanyText', group: 'hero' }),
     defineField({ name: 'heroSleva', title: 'Hero — výše slevy (zvýrazněná oranžově, např. "20 %")', type: 'formatovanyText', group: 'hero' }),
     defineField({ name: 'heroNadpisZbytek', title: 'Hero — zbytek nadpisu (za slevou)', type: 'formatovanyText', group: 'hero' }),

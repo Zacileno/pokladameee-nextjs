@@ -56,13 +56,13 @@ async function getData(): Promise<Akce20Data> {
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getData()
   const title = data.seoTitle || 'Akce: sleva 20 % z finální ceny na pokládku podlah'
-  const description = data.seoDescription || 'Akce na pokládámeee.cz: sleva 20 % z finální ceny na vinylové, PVC, dřevěné podlahy i koberce. Zaměření zdarma po celém Moravskoslezském, Zlínském a Olomouckém kraji.'
+  const description = data.seoDescription || 'Akce na pokládámeee.cz: sleva 20 % z finální ceny na vinylové, PVC, dřevěné podlahy i koberce. Zaměření a odvoz staré podlahy zdarma po celém Moravskoslezském, Zlínském a Olomouckém kraji.'
   return {
     title,
     description,
     openGraph: {
       title: `${title} | pokládámeee.cz`,
-      description: 'Sleva 20 % z finální ceny na vinylové, PVC, dřevěné podlahy i koberce. Zaměření zdarma.',
+      description: 'Sleva 20 % z finální ceny na vinylové, PVC, dřevěné podlahy i koberce. Zaměření i odvoz staré podlahy zdarma.',
       url: 'https://www.pokladameee.cz/akce-20',
       // Náhled = banner ze Sanity, jinak obecný náhledový obrázek webu
       images: data.bannerObrazekUrl
@@ -72,6 +72,9 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: { canonical: 'https://www.pokladameee.cz/akce-20' },
   }
 }
+
+// Výchozí konec akce, dokud v Sanity není vyplněné pole „Konec akce“ (týden od spuštění — upravíme)
+const AKCE20_KONEC = '2026-12-17T00:00:00+01:00'
 
 const HERO_FALLBACK = 'https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=1600&q=85'
 
@@ -127,14 +130,11 @@ export default async function Akce20Page() {
           </div>
 
           <div className="container" style={{ position: 'relative', zIndex: 2, width: '100%', textAlign: 'center' }}>
-            {/* Odpočet jen když je v Sanity vyplněný konec (nebo začátek) akce */}
-            {(data.konecAkce || bfPredZacatkem(data.zacatekAkce)) && (
-              <div className="bf-odpocet-obal">
-                {bfPredZacatkem(data.zacatekAkce)
-                  ? <Odpocet konec={data.zacatekAkce!} popisek="Akce začíná za" />
-                  : <Odpocet konec={data.konecAkce!} />}
-              </div>
-            )}
+            <div className="bf-odpocet-obal">
+              {bfPredZacatkem(data.zacatekAkce)
+                ? <Odpocet konec={data.zacatekAkce!} popisek="Akce začíná za" />
+                : <Odpocet konec={data.konecAkce || AKCE20_KONEC} />}
+            </div>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(255,136,0,0.15)', border: '1px solid rgba(255,136,0,0.35)', borderRadius: 100, padding: '6px 16px', marginBottom: 24 }}>
               <span style={{ width: 8, height: 8, background: 'var(--orange)', borderRadius: '50%', display: 'inline-block' }} />
               <span style={{ color: 'var(--orange)', fontWeight: 700, fontSize: 13, letterSpacing: '0.05em' }}>
@@ -146,7 +146,7 @@ export default async function Akce20Page() {
               <FormatovanyText value={data.heroNadpisZbytek} fallback="z finální ceny" />
             </h1>
             <p style={{ color: 'rgba(255,255,255,0.72)', fontSize: 'clamp(16px, 2vw, 20px)', lineHeight: 1.65, maxWidth: 620, margin: '0 auto 32px' }}>
-              <FormatovanyText value={data.heroPodnadpis} fallback="Na vinylové, PVC i dřevěné podlahy a koberce vám odečteme 20 % z finální ceny. Zaměření máte zdarma." />
+              <FormatovanyText value={data.heroPodnadpis} fallback="Na vinylové, PVC i dřevěné podlahy a koberce vám odečteme 20 % z finální ceny. Zaměření i odvoz staré podlahy máte zdarma." />
             </p>
             <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap' }}>
               <a href="#bfprodukty" className="btn-primary" style={{ fontSize: 17, padding: '15px 32px' }}>
