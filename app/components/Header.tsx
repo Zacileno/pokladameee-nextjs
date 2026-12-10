@@ -29,7 +29,7 @@ const CO_POKLADAME_LINKS: MenuPolozka[] = [
   { href: '/pro-koho-pokladame#byty', label: 'Byty', claim: 'Rychle a čistě, často za jeden den', foto: nahled('8f969172fe028ebea9dd69e99901ffe35e86533d-5712x4284.jpg') },
   { href: '/pro-koho-pokladame#domy', label: 'Rodinné domy', claim: 'Patro i celý dům', foto: nahled('fde870bd40794f73f8a532a8ad29ceb69d7093d5-1500x2000.jpg') },
   { href: '/pro-koho-pokladame#firmy', label: 'Firmy a kanceláře', claim: 'Minimální přerušení provozu', foto: nahled('f8f1220e08455e64c09b07ef3937dfbf9dc24d19-4284x5712.jpg') },
-  { href: '/pro-koho-pokladame#druzstva', label: 'Bytová družstva a SVJ', claim: 'Kompletně a v termínu', foto: nahled('706ce44fcf63621ac7d8596c7cd100f88b047adf-3024x4032.jpg') },
+  { href: '/pro-koho-pokladame#druzstva', label: 'Bytová družstva a SVJ', claim: 'Kompletně a v termínu', foto: '/realizace/koberec-koprivnice-schody-2.jpg' },
 ]
 
 // položky s vysouvací nabídkou — na počítači při najetí myší (panel s kartami jako Malujemeee/Žaluzieee), na mobilu po kliknutí
