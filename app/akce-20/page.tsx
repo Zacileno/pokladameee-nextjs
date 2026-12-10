@@ -109,7 +109,7 @@ export default async function Akce20Page() {
     kontaktSekce = await client.fetch(KONTAKT_SEKCE_QUERY)
   } catch {}
 
-  // Bez vlastního banneru ze Sanity ukážeme banner akce (formát 4:5)
+  // Bez vlastního banneru ze Sanity ukážeme banner akce (čtverec 1:1)
   const bannerObrazekUrl = data.bannerObrazekUrl || '/assets/akce-20-banner.jpg'
   const videoId = youtubeId(data.videoYoutube)
   const body = data.body?.length ? data.body : BODY_FALLBACK
@@ -162,9 +162,9 @@ export default async function Akce20Page() {
           <div className="container">
             <div className="bf-video-grid">
               {videoId ? (
-                <YouTubeVideo id={videoId} nazev="Akce 20 % — Pokládámeee" nahled={bannerObrazekUrl} pomer="4 / 5" />
+                <YouTubeVideo id={videoId} nazev="Akce 20 % — Pokládámeee" nahled={bannerObrazekUrl} pomer="1 / 1" />
               ) : (
-                <div className="bf-video-placeholder" style={{ aspectRatio: '4 / 5', position: 'relative', overflow: 'hidden', width: '90%', justifySelf: 'center' }}>
+                <div className="bf-video-placeholder" style={{ aspectRatio: '1 / 1', position: 'relative', overflow: 'hidden' }}>
                   <Image src={bannerObrazekUrl} alt="Letošní nadílka: Sleeeva 20 % na podlahové krytiny" fill unoptimized style={{ objectFit: 'cover', objectPosition: 'center' }} />
                 </div>
               )}
