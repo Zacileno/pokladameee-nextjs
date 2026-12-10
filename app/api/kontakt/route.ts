@@ -40,6 +40,8 @@ export async function POST(req: NextRequest) {
 
   const body = await req.json()
   const { jmeno, prijmeni, email, telefon, ulice, mesto, psc, zprava, typ, pozice, souhlas, kontrolni_pole } = body
+  // ID poptávky z formuláře (páruje ERP s GA4). Cokoli v jiném formátu zahodíme.
+  const leadId = typeof body.lead_id === 'string' && /^PK-[A-Z0-9]{4,12}-[A-Z0-9]{4}$/.test(body.lead_id) ? body.lead_id : undefined
 
   // Honeypot — skryté pole vyplňují jen boti (lidem zůstává prázdné a neviditelné).
   // Vracíme "úspěch", ať boti nezkouší API volat opakovaně jinak.
@@ -106,6 +108,9 @@ export async function POST(req: NextRequest) {
           zprava,
           souhlas: true,
           zdroj_url: req.headers.get('referer') || undefined,
+          // Do ERP jen po zapnutí (ERP_SEND_LEAD_ID=1), až ERP pole lead_id přijímá —
+          // neznámé pole by mohlo skončit chybou 422 a poptávka by neprošla.
+          ...(process.env.ERP_SEND_LEAD_ID === '1' && leadId ? { lead_id: leadId } : {}),
         }),
         signal: AbortSignal.timeout(10_000),
       })
@@ -135,7 +140,7 @@ export async function POST(req: NextRequest) {
       const webhookRes = await fetch(webhookUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ jmeno: celeJmeno, email, telefon, ulice, mesto, psc, zprava, typ, pozice, souhlas: true, souhlasDatum: new Date().toISOString() }),
+        body: JSON.stringify({ jmeno: celeJmeno, email, telefon, ulice, mesto, psc, zprava, typ, pozice, souhlas: true, souhlasDatum: new Date().toISOString(), lead_id: leadId }),
       })
       webhookOk = webhookRes.ok
       if (!webhookRes.ok) {
