@@ -164,7 +164,7 @@ export default async function Akce20Page() {
               {videoId ? (
                 <YouTubeVideo id={videoId} nazev="Akce 20 % — Pokládámeee" nahled={bannerObrazekUrl} pomer="4 / 5" />
               ) : (
-                <div className="bf-video-placeholder" style={{ aspectRatio: '4 / 5', position: 'relative', overflow: 'hidden' }}>
+                <div className="bf-video-placeholder" style={{ aspectRatio: '4 / 5', position: 'relative', overflow: 'hidden', width: '90%', justifySelf: 'center' }}>
                   <Image src={bannerObrazekUrl} alt="Letošní nadílka: Sleeeva 20 % na podlahové krytiny" fill unoptimized style={{ objectFit: 'cover', objectPosition: 'center' }} />
                 </div>
               )}
