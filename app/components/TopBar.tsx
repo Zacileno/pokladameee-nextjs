@@ -33,7 +33,7 @@ export default function TopBar({ data }: { data?: TopBarData }) {
       <div className="container top-bar-obsah">
         <span className="top-bar-stitek">🔥 AKCE</span>
         <span className="top-bar-text">
-          <span style={{ color: 'var(--orange)' }}>20&nbsp;%</span> z&nbsp;finální ceny na podlahové krytiny
+          <span style={{ color: 'var(--orange)' }}>20&nbsp;%</span>{' '}z&nbsp;finální ceny na podlahové krytiny
           <span className="top-bar-dovetek">. Zaměření zdarma.</span>
         </span>
         <span className="top-bar-cta">DETAIL AKCE</span>
