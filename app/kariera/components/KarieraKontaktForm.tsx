@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import FormatovanyText from '@/app/components/FormatovanyText'
 import { pushDataLayerEvent } from '@/lib/gtm'
+import { nactiUtm } from '@/lib/utm'
 import { onlyLetters, onlyPlace, onlyPhoneChars } from '@/lib/formInput'
 import type { KarieraStranka } from '@/lib/kariera-data'
 
@@ -47,6 +48,7 @@ export default function KarieraKontaktForm({ poziceNazev, texty }: { poziceNazev
         body: JSON.stringify({
           ...form,
           typ: 'kariera',
+          utm: nactiUtm(),
           ...(poziceNazev ? { pozice: poziceNazev } : {}),
         }),
       })

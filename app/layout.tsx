@@ -5,6 +5,7 @@ import JsonLd from './components/JsonLd'
 import TopBar from './components/TopBar'
 import { BfKonecProvider } from './components/BfKonec'
 import PevneMezery from './components/PevneMezery'
+import UtmZachyt from './components/UtmZachyt'
 import { TlacitkaProvider, type TlacitkaData } from './components/Tlacitko'
 import { client, BLACK_FRIDAY_QUERY, TLACITKA_QUERY } from '@/lib/sanity'
 
@@ -88,6 +89,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <TopBar data={topBarData} />
             {children}
             <PevneMezery />
+            <UtmZachyt />
           </TlacitkaProvider>
         </BfKonecProvider>
       </body>
