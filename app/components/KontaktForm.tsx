@@ -3,6 +3,7 @@ import Tlacitko from '@/app/components/Tlacitko'
 import { useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { pushDataLayerEvent, newLeadId } from '@/lib/gtm'
+import { nactiUtm } from '@/lib/utm'
 import { onlyLetters, onlyPlace, onlyPhoneChars, onlyDigitsSpace, leadFieldError } from '@/lib/formInput'
 import AdresaNaseptavac from './AdresaNaseptavac'
 
@@ -53,7 +54,7 @@ export default function KontaktForm() {
       const res = await fetch('/api/kontakt', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, lead_id: leadId.current }),
+        body: JSON.stringify({ ...form, lead_id: leadId.current, utm: nactiUtm() }),
       })
       if (!res.ok) {
         const data = await res.json()
