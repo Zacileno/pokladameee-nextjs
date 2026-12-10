@@ -20,6 +20,7 @@ import KontaktSekce from './components/KontaktSekce'
 import Footer from './components/Footer'
 import { FOTOGALERIE } from '../lib/realizace'
 import BlackFridayPopup from './components/BlackFridayPopup'
+import Akce20Popup from './components/Akce20Popup'
 import VideaSekce from './components/VideaSekce'
 import { SHORTS_JAK_PRACUJEME } from '../lib/videa'
 
@@ -78,6 +79,7 @@ export default async function Home() {
       </main>
       <Footer nastaveni={obecneNastaveni} />
       <BlackFridayPopup />
+      <Akce20Popup />
     </>
   )
 }

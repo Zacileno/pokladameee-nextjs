@@ -10,6 +10,7 @@ import BrandIcon from '@/app/components/BrandIcon'
 import YouTubeVideo from '@/app/components/YouTubeVideo'
 import { youtubeId } from '@/lib/videa'
 import AkcePopup from '../black-friday/AkcePopup'
+import { AKCE20_KONEC } from '@/lib/akce20'
 import { bfPredZacatkem } from '@/lib/black-friday'
 import { SOCIAL_OBRAZEK } from '@/lib/socialObrazek'
 import { client, HERO_SEKCE_QUERY, VINYLOVA_PODLAHA_QUERY, PVC_PODLAHA_QUERY, KOBERCOVA_PODLAHA_QUERY, DREVENA_PODLAHA_QUERY, KONTAKT_SEKCE_QUERY, AKCE_20_QUERY } from '@/lib/sanity'
@@ -73,9 +74,6 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-// Výchozí konec akce, dokud v Sanity není vyplněné pole „Konec akce“ (týden od spuštění — upravíme)
-const AKCE20_KONEC = '2026-12-17T00:00:00+01:00'
-
 const HERO_FALLBACK = 'https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?w=1600&q=85'
 
 const BODY_FALLBACK = [
@@ -111,8 +109,8 @@ export default async function Akce20Page() {
     kontaktSekce = await client.fetch(KONTAKT_SEKCE_QUERY)
   } catch {}
 
-  // Bez vlastního banneru ukážeme fotku vinylové podlahy (nebo hlavní hero fotku webu)
-  const bannerObrazekUrl = data.bannerObrazekUrl || fotky[0] || heroFotkaUrl || HERO_FALLBACK
+  // Bez vlastního banneru ze Sanity ukážeme banner akce (čtverec 1:1)
+  const bannerObrazekUrl = data.bannerObrazekUrl || '/assets/akce-20-banner.jpg'
   const videoId = youtubeId(data.videoYoutube)
   const body = data.body?.length ? data.body : BODY_FALLBACK
 
@@ -164,9 +162,9 @@ export default async function Akce20Page() {
           <div className="container">
             <div className="bf-video-grid">
               {videoId ? (
-                <YouTubeVideo id={videoId} nazev="Akce 20 % — Pokládámeee" nahled={bannerObrazekUrl} pomer="700 / 633" />
+                <YouTubeVideo id={videoId} nazev="Akce 20 % — Pokládámeee" nahled={bannerObrazekUrl} pomer="1 / 1" />
               ) : (
-                <div className="bf-video-placeholder" style={{ aspectRatio: '700/633', position: 'relative', overflow: 'hidden' }}>
+                <div className="bf-video-placeholder" style={{ aspectRatio: '1 / 1', position: 'relative', overflow: 'hidden' }}>
                   <Image src={bannerObrazekUrl} alt="Akce: sleva 20 % z finální ceny" fill unoptimized style={{ objectFit: 'cover', objectPosition: 'center' }} />
                 </div>
               )}
