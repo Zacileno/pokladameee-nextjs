@@ -1,6 +1,6 @@
 'use client'
 import { usePathname } from 'next/navigation'
-import { TOP_BAR_VYSKA, zobrazitTopBar } from '@/lib/black-friday'
+import { TOP_BAR_VYSKA, zobrazitTopBar, bfBezi } from '@/lib/black-friday'
 import FormatovanyText from './FormatovanyText'
 import { useBfKonec } from './BfKonec'
 
@@ -26,6 +26,20 @@ export default function TopBar({ data }: { data?: TopBarData }) {
   const pathname = usePathname()
   const { konec, zacatek } = useBfKonec()
   if (!zobrazitTopBar(pathname, konec, zacatek)) return null
+
+  // Black Friday neběží → lišta upozorňuje na akci 20 % (texty zatím v kódu)
+  if (!bfBezi(konec, zacatek)) return (
+    <a href="/akce-20" className="top-bar" style={{ height: TOP_BAR_VYSKA }}>
+      <div className="container top-bar-obsah">
+        <span className="top-bar-stitek">🔥 AKCE</span>
+        <span className="top-bar-text">
+          <span style={{ color: 'var(--orange)' }}>20&nbsp;%</span>{' '}z&nbsp;finální ceny na podlahové krytiny
+          <span className="top-bar-dovetek">. Zaměření zdarma.</span>
+        </span>
+        <span className="top-bar-cta">DETAIL AKCE</span>
+      </div>
+    </a>
+  )
 
   return (
     <a href="/black-friday" className="top-bar" style={{ height: TOP_BAR_VYSKA }}>

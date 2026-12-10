@@ -24,6 +24,7 @@ import { drevenaPodlahaSchema } from './sanity/schemas/drevenaPodlaha'
 import { blogPostSchema } from './sanity/schemas/blogPost'
 import { karierniPoziceSchema } from './sanity/schemas/karierniPozice'
 import { blackFridaySchema } from './sanity/schemas/blackFriday'
+import { akce20Schema } from './sanity/schemas/akce20'
 import { sluzbyStrankaSchema } from './sanity/schemas/sluzbyStranka'
 import { blogStrankaSchema } from './sanity/schemas/blogStranka'
 import { karieraStrankaSchema } from './sanity/schemas/karieraStranka'
@@ -53,5 +54,5 @@ export default defineConfig({
   document: {
     newDocumentOptions: (prev) => prev.filter((item) => item.templateId !== 'karierniPozice'),
   },
-  schema: { types: [akceSchema, blackFridaySchema, inspiraceSchema, inspiraceStrankaSchema, referenceSchema, projektSchema, heroSekceSchema, heroIkonkySchema, sluzbySekceSchema, jakToFungujeSchema, procNasVybratSchema, rodinaZnacekSchema, obecneNastaveniSchema, kontaktSekceSchema, mapaSekceSchema, vinylovaPodlahaSchema, pvcPodlahaSchema, kobercovaPodlahaSchema, drevenaPodlahaSchema, karieraStrankaSchema, karierniPoziceSchema, blogStrankaSchema, blogPostSchema, sluzbyStrankaSchema, coPokladameStrankaSchema, faqStrankaSchema, prubehRealizaceStrankaSchema, lokalityStrankaSchema, lokalitaKrajSchema, lokalitaMestoSchema, formatovanyTextSchema, formatovaneOdstavceSchema, kratkeVideoSchema, videaSekceSchema, uvodVideaSchema] },
+  schema: { types: [akceSchema, blackFridaySchema, akce20Schema, inspiraceSchema, inspiraceStrankaSchema, referenceSchema, projektSchema, heroSekceSchema, heroIkonkySchema, sluzbySekceSchema, jakToFungujeSchema, procNasVybratSchema, rodinaZnacekSchema, obecneNastaveniSchema, kontaktSekceSchema, mapaSekceSchema, vinylovaPodlahaSchema, pvcPodlahaSchema, kobercovaPodlahaSchema, drevenaPodlahaSchema, karieraStrankaSchema, karierniPoziceSchema, blogStrankaSchema, blogPostSchema, sluzbyStrankaSchema, coPokladameStrankaSchema, faqStrankaSchema, prubehRealizaceStrankaSchema, lokalityStrankaSchema, lokalitaKrajSchema, lokalitaMestoSchema, formatovanyTextSchema, formatovaneOdstavceSchema, kratkeVideoSchema, videaSekceSchema, uvodVideaSchema] },
 })

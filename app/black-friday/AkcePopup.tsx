@@ -2,8 +2,8 @@
 import { useState, useEffect } from 'react'
 import KontaktForm from '../components/KontaktForm'
 
-// Tlačítko "Využít akci" — stejně jako na Žaluzieee otevře vyskakovací okno s poptávkovým formulářem
-export default function AkcePopup({ label = 'Využít akci' }: { label?: React.ReactNode }) {
+// Tlačítko "Využít akci" (používá i /akce-20) — stejně jako na Žaluzieee otevře vyskakovací okno s poptávkovým formulářem
+export default function AkcePopup({ label = 'Využít akci', stitek = 'Black Friday', nadpis = 'Chci podlahu se slevou 25 %' }: { label?: React.ReactNode; stitek?: string; nadpis?: string }) {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
@@ -44,8 +44,8 @@ export default function AkcePopup({ label = 'Využít akci' }: { label?: React.R
               ×
             </button>
             <div style={{ marginBottom: 24 }}>
-              <p style={{ color: 'var(--orange)', fontWeight: 700, fontSize: 13, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 8 }}>Black Friday</p>
-              <h3 id="bf-popup-nadpis" style={{ fontSize: 22, fontWeight: 900, marginBottom: 4 }}>Chci podlahu se slevou 25 %</h3>
+              <p style={{ color: 'var(--orange)', fontWeight: 700, fontSize: 13, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 8 }}>{stitek}</p>
+              <h3 id="bf-popup-nadpis" style={{ fontSize: 22, fontWeight: 900, marginBottom: 4 }}>{nadpis}</h3>
               <p style={{ color: 'var(--gray-400)', fontSize: 14 }}>Odpovíme do 24 hodin. Zaměření zdarma.</p>
             </div>
             <KontaktForm />

@@ -215,5 +215,19 @@ export const BLACK_FRIDAY_QUERY = `*[_type == "blackFriday"][0] {
   seoTitle, seoDescription
 }`
 
+export const AKCE_20_QUERY = `*[_type == "akce20"][0] {
+  konecAkce, zacatekAkce,
+  heroBadge, heroSleva, heroNadpisZbytek, heroPodnadpis, heroTlacitko, heroTlacitkoSekundarni,
+  "heroFotkaUrl": heroFotka.asset->url,
+  "bannerObrazekUrl": bannerObrazek.asset->url,
+  videoYoutube,
+  videoNadpis,
+  body[] { titul, text },
+  odstavec, zvyrazenyText, ctaPopupText, adamText,
+  produktyNadpis, slevaBadge, zdarmaPopisek,
+  popupStitek, popupNadpis,
+  seoTitle, seoDescription
+}`
+
 // sekce krátkých videí (pole videaSekce) v dokumentu daného typu — app/components/VideaSekce.tsx
 export const VIDEA_SEKCE_QUERY = `*[_type == $typ][0].videaSekce { skryt, nadpis, podnadpis, "videa": videa[] { odkaz, nazev, nahled, "obrazek": vlastniNahled.asset->url } }`
