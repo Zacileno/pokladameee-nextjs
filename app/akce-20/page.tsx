@@ -10,7 +10,7 @@ import BrandIcon from '@/app/components/BrandIcon'
 import YouTubeVideo from '@/app/components/YouTubeVideo'
 import { youtubeId } from '@/lib/videa'
 import AkcePopup from '../black-friday/AkcePopup'
-import { AKCE20_KONEC } from '@/lib/akce20'
+import { akce20OdpocetDo } from '@/lib/akce20'
 import { bfPredZacatkem } from '@/lib/black-friday'
 import { client, HERO_SEKCE_QUERY, VINYLOVA_PODLAHA_QUERY, PVC_PODLAHA_QUERY, KOBERCOVA_PODLAHA_QUERY, DREVENA_PODLAHA_QUERY, KONTAKT_SEKCE_QUERY, AKCE_20_QUERY } from '@/lib/sanity'
 
@@ -130,7 +130,7 @@ export default async function Akce20Page() {
             <div className="bf-odpocet-obal">
               {bfPredZacatkem(data.zacatekAkce)
                 ? <Odpocet konec={data.zacatekAkce!} popisek="Akce začíná za" />
-                : <Odpocet konec={data.konecAkce || AKCE20_KONEC} />}
+                : <Odpocet konec={data.konecAkce || akce20OdpocetDo()} />}
             </div>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(255,136,0,0.15)', border: '1px solid rgba(255,136,0,0.35)', borderRadius: 100, padding: '6px 16px', marginBottom: 24 }}>
               <span style={{ width: 8, height: 8, background: 'var(--orange)', borderRadius: '50%', display: 'inline-block' }} />
