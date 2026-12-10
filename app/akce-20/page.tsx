@@ -12,7 +12,6 @@ import { youtubeId } from '@/lib/videa'
 import AkcePopup from '../black-friday/AkcePopup'
 import { AKCE20_KONEC } from '@/lib/akce20'
 import { bfPredZacatkem } from '@/lib/black-friday'
-import { SOCIAL_OBRAZEK } from '@/lib/socialObrazek'
 import { client, HERO_SEKCE_QUERY, VINYLOVA_PODLAHA_QUERY, PVC_PODLAHA_QUERY, KOBERCOVA_PODLAHA_QUERY, DREVENA_PODLAHA_QUERY, KONTAKT_SEKCE_QUERY, AKCE_20_QUERY } from '@/lib/sanity'
 
 export const revalidate = 0
@@ -65,10 +64,10 @@ export async function generateMetadata(): Promise<Metadata> {
       title: `${title} | pokládámeee.cz`,
       description: 'Sleva 20 % z finální ceny na vinylové, PVC, dřevěné podlahy i koberce. Zaměření i odvoz staré podlahy zdarma.',
       url: 'https://www.pokladameee.cz/akce-20',
-      // Náhled = banner ze Sanity, jinak obecný náhledový obrázek webu
+      // Náhled = banner ze Sanity, jinak náhled akce s -20 % (1200×630)
       images: data.bannerObrazekUrl
         ? [{ url: `${data.bannerObrazekUrl}?w=700&fm=jpg&q=85`, alt: 'Akce: sleva 20 % z finální ceny' }]
-        : SOCIAL_OBRAZEK,
+        : [{ url: '/assets/akce-20-nahled.jpg', width: 1200, height: 630, alt: 'Sleeeva na podlahové krytiny -20 %. Poradímeee, zaměřímeee zdarma, pokládámeee.' }],
     },
     alternates: { canonical: 'https://www.pokladameee.cz/akce-20' },
   }
