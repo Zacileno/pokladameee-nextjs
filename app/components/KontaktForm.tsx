@@ -1,8 +1,8 @@
 'use client'
 import Tlacitko from '@/app/components/Tlacitko'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { pushDataLayerEvent } from '@/lib/gtm'
+import { pushDataLayerEvent, newLeadId } from '@/lib/gtm'
 import { onlyLetters, onlyPlace, onlyPhoneChars, onlyDigitsSpace, leadFieldError } from '@/lib/formInput'
 import AdresaNaseptavac from './AdresaNaseptavac'
 
@@ -25,6 +25,8 @@ export default function KontaktForm() {
   const [form, setForm] = useState<FormData>(EMPTY)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // Jedno ID na poptávku (i při opakovaném odeslání po chybě) — páruje GA4 s ERP.
+  const leadId = useRef<string | null>(null)
 
   const set = (field: keyof FormData) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm(f => ({ ...f, [field]: e.target.value }))
@@ -46,17 +48,18 @@ export default function KontaktForm() {
     }
     setLoading(true)
     setError(null)
+    if (!leadId.current) leadId.current = newLeadId()
     try {
       const res = await fetch('/api/kontakt', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, lead_id: leadId.current }),
       })
       if (!res.ok) {
         const data = await res.json()
         throw new Error(data.error || 'Neznámá chyba')
       }
-      pushDataLayerEvent('formular_odeslani', { typ_formulare: 'poptavka' })
+      pushDataLayerEvent('formular_odeslani', { typ_formulare: 'poptavka', lead_id: leadId.current })
       router.push('/dekujeme')
     } catch (err: any) {
       setError(err.message || 'Nepodařilo se odeslat formulář. Zkuste to prosím znovu.')
