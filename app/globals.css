@@ -921,3 +921,6 @@ a.kraj-mesto:hover { color: var(--orange); box-shadow: 0 4px 16px rgba(255,136,0
 .typ-karta-odkaz:hover h3 { color: var(--orange); }
 .typ-karta-sipka { margin-left: auto; font-size: 24px; font-weight: 800; line-height: 1; color: var(--blue); transition: transform 0.15s, color 0.15s; }
 .typ-karta-odkaz:hover .typ-karta-sipka { color: var(--orange); transform: translateX(4px); }
+/* tabulka „v kostce“ na podstránkách vinylu — na mobilu menší odsazení, aby se vešla i na 320 px */
+.v-kostce { padding: 32px; }
+@media (max-width: 480px) { .v-kostce { padding: 24px 18px; } }

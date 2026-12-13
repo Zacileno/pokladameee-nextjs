@@ -137,17 +137,17 @@ export default async function VinylPodstrankaObsah({ p }: { p: VinylPodstranka }
       <section className="section">
         <div className="container">
           <div className="typy-grid" style={{ alignItems: 'start' }}>
-            <div>
+            <div style={{ minWidth: 0 }}>
               <h2 className="section-title" style={{ marginBottom: 20 }}>{p.uvodNadpis}</h2>
               {p.uvodOdstavce.map((o, i) => (
                 <p key={i} style={{ fontSize: 16, lineHeight: 1.8, color: 'var(--gray-700)', marginBottom: 16 }}>{o}</p>
               ))}
             </div>
-            <div style={{ background: '#fff', borderRadius: 12, boxShadow: '0 2px 12px rgba(0,0,0,0.08)', padding: 32, borderLeft: '4px solid var(--orange)' }}>
+            <div className="v-kostce" style={{ minWidth: 0, background: '#fff', borderRadius: 12, boxShadow: '0 2px 12px rgba(0,0,0,0.08)', borderLeft: '4px solid var(--orange)' }}>
               <h3 style={{ fontSize: 20, fontWeight: 800, marginBottom: 16 }}>{p.vKostceNadpis}</h3>
               <dl style={{ margin: 0 }}>
                 {p.vKostce.map(r => (
-                  <div key={r.pojem} style={{ display: 'grid', gridTemplateColumns: 'minmax(120px, 40%) 1fr', gap: 12, padding: '10px 0', borderBottom: '1px solid var(--gray-100)', fontSize: 15 }}>
+                  <div key={r.pojem} style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 40%) minmax(0, 1fr)', overflowWrap: 'anywhere', gap: 12, padding: '10px 0', borderBottom: '1px solid var(--gray-100)', fontSize: 15 }}>
                     <dt style={{ fontWeight: 700, color: 'var(--gray-700)' }}>{r.pojem}</dt>
                     <dd style={{ margin: 0, color: 'var(--gray-700)' }}>{r.hodnota}</dd>
                   </div>
