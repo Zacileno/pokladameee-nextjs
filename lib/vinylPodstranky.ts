@@ -70,7 +70,7 @@ export const VINYL_CLICK: VinylPodstranka = {
   vKostce: [
     { pojem: 'Způsob pokládky', hodnota: 'Plovoucí, lamely se spojují zámkem' },
     { pojem: 'Lepidlo', hodnota: 'Ne, pokládá se na vhodnou podložku' },
-    { pojem: 'Konstrukční výška', hodnota: 'Vyšší než u lepeného vinylu (podlaha + podložka)' },
+    { pojem: 'Konstrukční výška', hodnota: 'Vyšší než u lepeného vinylu (podlaha + podložka)' },
     { pojem: 'Podklad', hodnota: 'Rovný, suchý a pevný' },
     { pojem: 'Podlahové topení', hodnota: 'U vhodných výrobků ano, podle podmínek výrobce' },
     { pojem: 'Kam se hodí', hodnota: 'Byty, rodinné domy i komerční prostory' },
