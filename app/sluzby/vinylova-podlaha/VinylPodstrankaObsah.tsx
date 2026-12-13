@@ -178,9 +178,9 @@ export default async function VinylPodstrankaObsah({ p }: { p: VinylPodstranka }
             ))}
           </div>
           <p style={{ marginTop: 24, fontSize: 16 }}>
-            <a href={p.kdyJinak.odkaz} style={{ color: 'var(--blue)', fontWeight: 700 }}>{p.kdyJinak.odkazText} →</a>
+            <a href={p.kdyJinak.odkaz} style={{ color: 'var(--blue)', fontWeight: 700 }}>{p.kdyJinak.odkazText} →</a>
             <span style={{ color: 'var(--gray-400)', margin: '0 12px' }}>·</span>
-            <a href="/sluzby/vinylova-podlaha" style={{ color: 'var(--blue)', fontWeight: 700 }}>Všechny vinylové podlahy →</a>
+            <a href="/sluzby/vinylova-podlaha" style={{ color: 'var(--blue)', fontWeight: 700 }}>Všechny vinylové podlahy →</a>
           </p>
         </div>
       </section>
