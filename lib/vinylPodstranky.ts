@@ -56,7 +56,7 @@ export const VINYL_CLICK: VinylPodstranka = {
   heroNadpis: 'Vinylová podlaha click — pokládka zámkového vinylu',
   heroPodnadpis: 'Rychlá montáž bez lepení, zato s pečlivou přípravou podkladu. Přijedeme zaměřit do 48 hodin, poradíme s výběrem a podlahu položíme.',
   heroBadge: '🚛 Odvoz staré podlahy zdarma',
-  heroFoto: '/realizace/vinyl-stanislavice-obyvak-2.jpg',
+  heroFoto: 'https://cdn.sanity.io/images/8cvsenqb/production/4d875634e7a7b950563238e844cb6623e4bbc82a-2000x1500.jpg?w=1600&auto=format',
   heroFotoAlt: 'Zámková vinylová podlaha v obývacím pokoji — realizace Stanislavice',
   uvodNadpis: 'Co je zámkový vinyl (click)?',
   uvodOdstavce: [
@@ -66,11 +66,11 @@ export const VINYL_CLICK: VinylPodstranka = {
   vKostceNadpis: 'Click vinyl v kostce',
   vKostce: [
     { pojem: 'Způsob pokládky', hodnota: 'Plovoucí, lamely se spojují zámkem' },
-    { pojem: 'Lepidlo', hodnota: 'Ne, jen podložka pod podlahou' },
+    { pojem: 'Lepidlo', hodnota: 'Ne, pokládá se na vhodnou podložku' },
     { pojem: 'Konstrukční výška', hodnota: 'Vyšší než u lepeného vinylu (podlaha + podložka)' },
     { pojem: 'Podklad', hodnota: 'Rovný, suchý a pevný' },
     { pojem: 'Podlahové topení', hodnota: 'U vhodných výrobků ano, podle podmínek výrobce' },
-    { pojem: 'Kam se hodí', hodnota: 'Byty, domy, kanceláře, rekonstrukce' },
+    { pojem: 'Kam se hodí', hodnota: 'Byty, rodinné domy i komerční prostory' },
   ],
   kdyNadpis: 'Kdy zvolit zámkový vinyl?',
   kdyPodnadpis: 'Click i lepený vinyl jsou kvalitní řešení. Rozhoduje hlavně podklad, velikost plochy a provoz místnosti.',
@@ -80,7 +80,7 @@ export const VINYL_CLICK: VinylPodstranka = {
       'chcete rychlou pokládku a místnost potřebujete brzy zpátky',
       'rekonstruujete byt nebo dům a nechcete celoplošně lepit',
       'počítáte s tím, že podlahu jednou budete chtít rozebrat',
-      'pokládáme v běžné obytné místnosti nebo kanceláři',
+      'jde o byt, rodinný dům nebo komerční prostor',
     ],
   },
   kdyJinak: {
@@ -89,14 +89,13 @@ export const VINYL_CLICK: VinylPodstranka = {
       'potřebujete co nejnižší konstrukční výšku, například kvůli dveřím',
       'chcete propojit velkou plochu nebo více místností bez přechodových lišt',
       'záleží vám na co nejtišším došlapu',
-      'jde o prostor s velkým provozem, třeba obchod nebo kancelář',
     ],
     odkazText: 'Více o lepeném vinylu',
     odkaz: '/sluzby/vinylova-podlaha/lepena',
   },
   benefityNadpis: 'Proč zvolit zámkový vinyl?',
   benefity: [
-    { emoji: '⚡', nadpis: 'Rychlá montáž', text: 'Bez lepidla a bez čekání na zaschnutí, běžný pokoj bývá hotový za den' },
+    { emoji: '⚡', nadpis: 'Rychlá montáž', text: 'Bez celoplošného lepení a bez čekání na zaschnutí lepidla' },
     { emoji: '💧', nadpis: 'Odolný proti vlhkosti', text: 'Samotný materiál vlhkost snáší dobře a snadno se udržuje' },
     { emoji: '🛠', nadpis: 'Jde rozebrat', text: 'Plovoucí podlahu lze v budoucnu rozebrat bez lepidla na podkladu' },
     { emoji: '🎨', nadpis: 'Stovky dekorů', text: 'Imitace dřeva, kamene, betonu a dalších materiálů' },
@@ -117,7 +116,7 @@ export const VINYL_CLICK: VinylPodstranka = {
     },
     {
       otazka: 'Jak dlouho trvá pokládka click vinylu?',
-      odpoved: 'Samotná pokládka běžného pokoje bývá hotová za jeden den. Pokud je potřeba odstranit starou podlahu a vyrovnat podklad, může příprava trvat 1–3 dny podle jeho stavu. Přesný harmonogram domluvíme na zaměření.',
+      odpoved: 'Samotná pokládka bývá otázkou jednoho dne. Příprava podkladu (demontáž staré krytiny, případně vyrovnání) ale může trvat 1–4 dny podle jeho skutečného stavu, který se často naplno ukáže až po odstranění staré podlahy. Přesný harmonogram domluvíme na zaměření.',
     },
     {
       otazka: 'Můžu click vinyl položit na starou podlahu?',
@@ -125,15 +124,15 @@ export const VINYL_CLICK: VinylPodstranka = {
     },
     {
       otazka: 'Hodí se zámkový vinyl na podlahové topení?',
-      odpoved: 'U většiny click a SPC vinylů ano, s podložkou určenou pro podlahové topení a za podmínek výrobce, například s omezenou teplotou povrchu podlahy. Poradíme vám konkrétní výrobek.',
+      odpoved: 'Často ano, vždy ale záleží na konkrétním výrobku, podložce a typu topení. Lepený vinyl má lepší přenos tepla, proto se na podlahové topení hodí o něco lépe. S výběrem vám rádi poradíme.',
     },
     {
       otazka: 'Je click vinyl vhodný do koupelny nebo kuchyně?',
-      odpoved: 'Do kuchyně a předsíně ano. Materiál je odolný proti vlhkosti, ale u plovoucí podlahy může voda zatéct spoji nebo kolem stěn pod podlahu. Do koupelny proto doporučujeme spíš lepený vinyl a vždy posuzujeme konkrétní výrobek.',
+      odpoved: 'Vinylový materiál je odolný proti vlhkosti, to ale neznamená, že je vodotěsná celá hotová podlaha. U plovoucí podlahy se voda může dostat přes spoje, kolem stěn nebo potrubí pod podlahu. Vhodnost do koupelny proto vždy posuzujeme podle konkrétního výrobku a způsobu pokládky.',
     },
     {
       otazka: 'Vyrovná SPC vinyl nerovný podklad?',
-      odpoved: 'Ne. Tuhé jádro sice drobnosti přemostí lépe než měkčí vinyl, ale větší nerovnosti nevyrovná. Lamely by se mohly houpat a zámky praskat. Před pokládkou proto podklad vždy změříme a případně vyrovnáme.',
+      odpoved: 'Ne. I přes tuhé jádro SPC nebo rigidní podlaha sama o sobě nerovnosti podkladu nevyrovná. Pokud podklad není dostatečně rovný, mohou se dílce houpat, pružit a časem se poškodit zámky nebo hrany. Před pokládkou proto podklad vždy změříme a případně vyrovnáme.',
     },
   ],
 }
@@ -148,12 +147,12 @@ export const VINYL_LEPENA: VinylPodstranka = {
   heroNadpis: 'Vinylová podlaha lepená — pokládka lepeného vinylu',
   heroPodnadpis: 'Tichá, pevná a nízká podlaha, která vydrží roky. Připravíme podklad, vinyl celoplošně přilepíme a po sobě uklidíme.',
   heroBadge: '🚛 Odvoz staré podlahy zdarma',
-  heroFoto: '/realizace/vinyl-lepeny-bruzovice-1.jpg',
-  heroFotoAlt: 'Lepená vinylová podlaha — realizace Bruzovice',
+  heroFoto: 'https://cdn.sanity.io/images/8cvsenqb/production/22ad582e01a613a73ccc5dd14193fe83fa3f5601-1536x1024.webp?w=1600&auto=format',
+  heroFotoAlt: 'Lepená vinylová podlaha v podkrovním pokoji — realizace Bruzovice',
   uvodNadpis: 'Co je lepený vinyl?',
   uvodOdstavce: [
     'Lepený vinyl (označovaný také jako dry back) je tenká vinylová podlaha, která se celoplošně přilepí k podkladu speciálním lepidlem. Podlaha je s podkladem pevně spojená, takže má tichý a pevný došlap a velmi dobře vede teplo.',
-    'Protože je tenký, kopíruje každou nerovnost. Výsledek proto stojí na přípravě podkladu: broušení, penetraci a podle potřeby nivelaci. Tu u nás zajišťujeme jako součást realizace.',
+    'Protože je tenký, kopíruje každou nerovnost. Výsledek proto stojí na přípravě podkladu: broušení, penetraci a podle potřeby nivelaci. Tu u nás zajišťujeme jako součást realizace. Lepený vinyl je naše hlavní specializace a pracujeme s prémiovými kolekcemi od ověřených výrobců.',
   ],
   vKostceNadpis: 'Lepený vinyl v kostce',
   vKostce: [
@@ -162,7 +161,7 @@ export const VINYL_LEPENA: VinylPodstranka = {
     { pojem: 'Podklad', hodnota: 'Velmi rovný, suchý a pevný' },
     { pojem: 'Podlahové topení', hodnota: 'Ano, u vybraných výrobků, s velmi dobrým přenosem tepla' },
     { pojem: 'Velké plochy', hodnota: 'Bez přechodových lišt mezi místnostmi' },
-    { pojem: 'Kam se hodí', hodnota: 'Byty, domy, kanceláře, obchody, provozovny' },
+    { pojem: 'Kam se hodí', hodnota: 'Obytné i komerční prostory' },
   ],
   kdyNadpis: 'Kdy zvolit lepený vinyl?',
   kdyPodnadpis: 'Lepený i click vinyl jsou kvalitní řešení. Rozhoduje hlavně podklad, velikost plochy a provoz místnosti.',
@@ -209,7 +208,7 @@ export const VINYL_LEPENA: VinylPodstranka = {
     },
     {
       otazka: 'Jak dlouho trvá pokládka lepeného vinylu?',
-      odpoved: 'Samotná pokládka běžného pokoje bývá otázkou jednoho dne. Příprava podkladu (demontáž, broušení, penetrace, případně nivelace) může trvat 1–4 dny podle jeho stavu, protože stěrka musí vyschnout. Přesný harmonogram domluvíme na zaměření.',
+      odpoved: 'Samotná pokládka bývá otázkou jednoho dne. Příprava podkladu (demontáž staré krytiny, broušení, penetrace, případně nivelace) ale může trvat 1–4 dny podle jeho skutečného stavu, který se často naplno ukáže až po odstranění staré podlahy. Přesný harmonogram domluvíme na zaměření.',
     },
     {
       otazka: 'Kdy se dá po lepeném vinylu chodit a nastěhovat nábytek?',
@@ -221,7 +220,7 @@ export const VINYL_LEPENA: VinylPodstranka = {
     },
     {
       otazka: 'Je lepený vinyl vhodný do koupelny?',
-      odpoved: 'Často ano. Materiál je odolný proti vlhkosti a celoplošné lepení nedovolí vodě dostat se pod podlahu tak snadno jako u plovoucí podlahy. Vodotěsná ale není celá podlaha, voda může zatéct u stěn nebo kolem potrubí. Vhodnost vždy posoudíme podle konkrétního výrobku a prostoru.',
+      odpoved: 'Vinylový materiál je odolný proti vlhkosti, to ale neznamená, že je vodotěsná celá hotová podlaha — voda se může dostat přes spoje, sokly nebo kolem potrubí. Vhodnost do koupelny proto vždy posuzujeme podle konkrétního výrobku a způsobu pokládky.',
     },
     {
       otazka: 'Dá se lepený vinyl položit na starou dlažbu?',
