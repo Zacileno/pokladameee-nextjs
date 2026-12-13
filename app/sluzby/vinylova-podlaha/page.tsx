@@ -274,6 +274,11 @@ export default async function VinylovaPodlahaPage() {
               )
             })}
           </div>
+          <p style={{ marginTop: 24, fontSize: 16 }}>
+            <a href="/sluzby/vinylova-podlaha/lepena" style={{ color: 'var(--blue)', fontWeight: 700 }}>Více o lepeném vinylu →</a>
+            <span style={{ color: 'var(--gray-400)', margin: '0 12px' }}>·</span>
+            <a href="/sluzby/vinylova-podlaha/click" style={{ color: 'var(--blue)', fontWeight: 700 }}>Více o zámkovém vinylu (click) →</a>
+          </p>
         </div>
       </section>
 
