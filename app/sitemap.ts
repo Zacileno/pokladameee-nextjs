@@ -13,6 +13,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: 'https://www.pokladameee.cz/inspirace', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: 'https://www.pokladameee.cz/pro-koho-pokladame', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://www.pokladameee.cz/sluzby/vinylova-podlaha', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 },
+    { url: 'https://www.pokladameee.cz/sluzby/vinylova-podlaha/click', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
+    { url: 'https://www.pokladameee.cz/sluzby/vinylova-podlaha/lepena', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://www.pokladameee.cz/caste-dotazy', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: 'https://www.pokladameee.cz/prubeh-realizace', lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
     { url: 'https://www.pokladameee.cz/blog', lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },

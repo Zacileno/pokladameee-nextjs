@@ -16,10 +16,11 @@ const TelefonIkona = () => (
 // náhledové fotky v rozbalovacím menu (Sanity CDN, oříznuté na 184×136)
 const nahled = (soubor: string) => `https://cdn.sanity.io/images/8cvsenqb/production/${soubor}?w=184&h=136&fit=crop&auto=format`
 
-type MenuPolozka = { href: string; label: string; claim: string; foto: string; stitek?: string }
+type MenuPolozka = { href: string; label: string; claim: string; foto: string; stitek?: string; podlinky?: [string, string][] }
 
 const SLUZBY_LINKS: MenuPolozka[] = [
-  { href: '/sluzby/vinylova-podlaha', label: 'Vinylové podlahy', claim: 'Odolné a voděodolné. Dodáme i položíme.', foto: nahled('22ad582e01a613a73ccc5dd14193fe83fa3f5601-1536x1024.webp'), stitek: 'Nejoblíbenější' },
+  { href: '/sluzby/vinylova-podlaha', label: 'Vinylové podlahy', claim: 'Odolné a voděodolné. Dodáme i položíme.', foto: nahled('22ad582e01a613a73ccc5dd14193fe83fa3f5601-1536x1024.webp'), stitek: 'Nejoblíbenější',
+    podlinky: [['/sluzby/vinylova-podlaha/click', 'Zámkový (click)'], ['/sluzby/vinylova-podlaha/lepena', 'Lepený']] },
   { href: '/sluzby/pvc-podlaha', label: 'PVC podlahy', claim: 'Praktické a cenově dostupné. Pokládka v ceně.', foto: nahled('68ba9f6396b871804ba6b072a8bfa3126fa359fb-1600x1200.jpg') },
   { href: '/sluzby/drevena-podlaha', label: 'Dřevěné podlahy', claim: 'Přírodní a nadčasové. Od výběru po pokládku.', foto: nahled('1bcd89236c28bf04f39324688a44e01087457c74-1536x1024.webp') },
   { href: '/sluzby/koberce', label: 'Koberce', claim: 'Teplo a ticho v každé místnosti. Položíme.', foto: nahled('cf74fe43317a68e2023217f7ef1dee05c2d04805-5712x3213.webp') },
@@ -130,17 +131,31 @@ export default function Header({ opaque }: { opaque?: boolean }) {
                   <div className="mega-menu">
                     <div className="mega-menu-panel">
                       <div className="mega-menu-karty">
-                        {m.links.map(p => (
-                          <a key={p.href} href={p.href} onClick={() => setOtevreno(null)} className="mega-menu-karta">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={p.foto} alt="" width={92} height={68} loading="lazy" />
-                            <span>
-                              {p.stitek && <em>{p.stitek}</em>}
-                              <strong>{p.label}</strong>
-                              <small>{p.claim}</small>
-                            </span>
-                          </a>
-                        ))}
+                        {m.links.map(p => {
+                          const karta = (
+                            <a key={p.href} href={p.href} onClick={() => setOtevreno(null)} className="mega-menu-karta">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img src={p.foto} alt="" width={92} height={68} loading="lazy" />
+                              <span>
+                                {p.stitek && <em>{p.stitek}</em>}
+                                <strong>{p.label}</strong>
+                                <small>{p.claim}</small>
+                              </span>
+                            </a>
+                          )
+                          if (!p.podlinky) return karta
+                          // podstránky (např. typy vinylu) jako malé odkazy pod kartou — odkaz nejde vnořit do karty
+                          return (
+                            <div key={p.href} className="mega-menu-skupina">
+                              {karta}
+                              <div className="mega-menu-podlinky">
+                                {p.podlinky.map(([href, label]) => (
+                                  <a key={href} href={href} onClick={() => setOtevreno(null)}>{label}</a>
+                                ))}
+                              </div>
+                            </div>
+                          )
+                        })}
                       </div>
                       <div className="mega-menu-pata">
                         <a href={m.href} onClick={() => setOtevreno(null)}>{m.vse} →</a>
@@ -177,11 +192,16 @@ export default function Header({ opaque }: { opaque?: boolean }) {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 16, paddingLeft: 16 }}>
                   <a href={m.href} onClick={() => setMenuOpen(false)} style={{ color: 'rgba(255,255,255,0.85)', fontWeight: 600, fontSize: 16 }}>{m.vse}</a>
                   {m.links.map(p => (
-                    <a key={p.href} href={p.href} onClick={() => setMenuOpen(false)} className="mega-menu-mobil">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={p.foto} alt="" width={64} height={48} loading="lazy" />
-                      {p.label}
-                    </a>
+                    <div key={p.href} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                      <a href={p.href} onClick={() => setMenuOpen(false)} className="mega-menu-mobil">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={p.foto} alt="" width={64} height={48} loading="lazy" />
+                        {p.label}
+                      </a>
+                      {p.podlinky?.map(([href, label]) => (
+                        <a key={href} href={href} onClick={() => setMenuOpen(false)} className="mega-menu-mobil-podlinka">{label}</a>
+                      ))}
+                    </div>
                   ))}
                 </div>
               )}

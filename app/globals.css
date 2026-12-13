@@ -865,3 +865,30 @@ a.kraj-mesto:hover { color: var(--orange); box-shadow: 0 4px 16px rgba(255,136,0
 .mega-menu-mobil { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,0.85); font-weight: 600; font-size: 16px; }
 .mega-menu-mobil img { width: 64px; height: 48px; object-fit: cover; border-radius: 6px; flex-shrink: 0; }
 @media (max-width: 1100px) { .mega-menu-karty { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* podstránky pod kartou v mega menu a v dlaždici typu podlahy (typy vinylu) */
+.mega-menu-skupina { display: flex; flex-direction: column; gap: 4px; padding-bottom: 10px; border: 1.5px solid rgba(0,0,0,0.09); border-radius: 10px; transition: border-color 0.15s, box-shadow 0.15s; }
+.mega-menu-skupina:hover { border-color: var(--orange); box-shadow: 0 4px 14px rgba(255,136,0,0.18); }
+.desk-nav .mega-menu-skupina > .mega-menu-karta, .mega-menu-skupina > .mega-menu-karta { border: none; box-shadow: none; padding-bottom: 2px; }
+.mega-menu-podlinky { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 10px; }
+.desk-nav .mega-menu-podlinky a, .mega-menu-podlinky a { font-size: 12.5px; font-weight: 700; color: var(--blue); background: var(--gray-50); border: 1px solid rgba(0,0,0,0.08); border-radius: 20px; padding: 3px 10px; white-space: nowrap; transition: color 0.15s, border-color 0.15s; }
+.desk-nav .mega-menu-podlinky a:hover, .mega-menu-podlinky a:hover { color: var(--orange); border-color: var(--orange); }
+.mega-menu-mobil-podlinka { color: rgba(255,255,255,0.75); font-weight: 600; font-size: 15px; padding-left: 76px; }
+.mega-menu-mobil-podlinka::before { content: "› "; color: var(--orange); }
+.sluzby-dlazdice-podstranky { display: flex; flex-direction: column; gap: 6px; margin: -12px 0 20px; }
+.sluzby-dlazdice-podstranky a { color: var(--blue); font-weight: 700; font-size: 15px; }
+.sluzby-dlazdice-podstranky a:hover { color: var(--orange); }
+/* karty typů vinylu na /sluzby/vinylova-podlaha — celá karta je odkaz na podstránku */
+.typ-karta-odkaz { display: block; color: inherit; transition: transform 0.15s, box-shadow 0.15s; }
+.typ-karta-odkaz:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.14) !important; }
+.typ-karta-odkaz:hover h3 { color: var(--orange); }
+.typ-karta-sipka { margin-left: auto; font-size: 24px; font-weight: 800; line-height: 1; color: var(--blue); transition: transform 0.15s, color 0.15s; }
+.typ-karta-odkaz:hover .typ-karta-sipka { color: var(--orange); transform: translateX(4px); }
+/* tabulka „v kostce“ na podstránkách vinylu — na mobilu menší odsazení, aby se vešla i na 320 px */
+.v-kostce { padding: 32px; }
+@media (max-width: 480px) { .v-kostce { padding: 24px 18px; } }
+/* drobečková navigace v hero podstránek vinylu — na mobilu (přeskládaný hero) úplně nahoře, vycentrovaná */
+@media (max-width: 900px) { .hero-sluzby-grid > div:first-child > nav.hero-drobecky { order: -1; justify-content: center; } }
+.vinyl-dalsi-odkazy { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 24px; font-size: 16px; }
+.vinyl-dalsi-odkazy a { white-space: nowrap; }
+@media (max-width: 480px) { .vinyl-dalsi-odkazy { flex-direction: column; } }

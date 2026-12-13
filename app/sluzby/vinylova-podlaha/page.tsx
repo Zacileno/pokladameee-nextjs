@@ -94,6 +94,14 @@ const FAQ = [
   },
 ]
 
+// podstránka typu vinylu podle názvu karty (texty karet jsou v Sanity)
+const odkazTypu = (nazev?: RT): string | null => {
+  const n = prostyText(nazev).toLowerCase()
+  if (n.includes('lep')) return '/sluzby/vinylova-podlaha/lepena'
+  if (/click|zámk|plovouc|spc/.test(n)) return '/sluzby/vinylova-podlaha/click'
+  return null
+}
+
 type Typ = { nazev?: RT; badge?: RT; popis?: RT; vyhody?: RT[]; barva?: string }
 type Krok = { nadpis?: RT; text?: RT }
 type Istrip = { emoji?: string; text?: RT }
@@ -252,26 +260,33 @@ export default async function VinylovaPodlahaPage() {
           <div className="typy-grid">
             {typy.map((t, i) => {
               const barva = t.barva === 'blue' ? 'var(--blue)' : 'var(--orange)'
-              return (
-                <div key={i} style={{ background: '#fff', borderRadius: 12, boxShadow: '0 2px 12px rgba(0,0,0,0.08)', padding: 32, borderLeft: `4px solid ${barva}` }}>
+              const odkaz = odkazTypu(t.nazev)
+              const styl = { background: '#fff', borderRadius: 12, boxShadow: '0 2px 12px rgba(0,0,0,0.08)', padding: 32, borderLeft: `4px solid ${barva}` }
+              const obsah = (
+                <>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16, flexWrap: 'wrap' }}>
-                    <h3 style={{ fontSize: 20, fontWeight: 800 }}><FormatovanyText value={t.nazev} fallback={null} /></h3>
+                    <h3 style={{ fontSize: 20, fontWeight: 800 }}><FormatovanyText vOdkazu value={t.nazev} fallback={null} /></h3>
                     {prostyText(t.badge) && (
-                      <span style={{ background: barva, color: '#fff', fontWeight: 700, fontSize: 12, padding: '4px 12px', borderRadius: 100, whiteSpace: 'nowrap' }}><FormatovanyText value={t.badge} fallback={null} /></span>
+                      <span style={{ background: barva, color: '#fff', fontWeight: 700, fontSize: 12, padding: '4px 12px', borderRadius: 100, whiteSpace: 'nowrap' }}><FormatovanyText vOdkazu value={t.badge} fallback={null} /></span>
                     )}
+                    {odkaz && <span className="typ-karta-sipka" aria-hidden="true">→</span>}
                   </div>
                   <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--gray-700)', marginBottom: 16 }}>
-                    <FormatovanyText value={t.popis} fallback={null} />
+                    <FormatovanyText vOdkazu value={t.popis} fallback={null} />
                   </p>
                   <ul style={{ listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
                     {(t.vyhody || []).filter(v => prostyText(v)).map((v, j) => (
                       <li key={j} style={{ fontSize: 14, color: 'var(--gray-700)', display: 'flex', gap: 8 }}>
-                        <span style={{ color: barva, fontWeight: 700 }}>✓</span><span><FormatovanyText value={v} fallback={null} /></span>
+                        <span style={{ color: barva, fontWeight: 700 }}>✓</span><span><FormatovanyText vOdkazu value={v} fallback={null} /></span>
                       </li>
                     ))}
                   </ul>
-                </div>
+                </>
               )
+              // karta lepeného a zámkového vinylu vede na svou podstránku
+              return odkaz
+                ? <a key={i} href={odkaz} className="typ-karta-odkaz" style={styl}>{obsah}</a>
+                : <div key={i} style={styl}>{obsah}</div>
             })}
           </div>
         </div>

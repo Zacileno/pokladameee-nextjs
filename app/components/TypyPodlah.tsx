@@ -19,7 +19,8 @@ export type TypyPodlahTexty = {
 
 const SLUZBY = [
   { slug: 'vinylova-podlaha', klic: 'vinyl' as const, title: 'Vinylová podlaha', emoji: '🪵', query: VINYLOVA_PODLAHA_QUERY, barva: 'linear-gradient(160deg, var(--blue), var(--blue-dark))',
-    popis: <>Lepená i plovoucí. <strong>Odolná a voděodolná</strong>, věrně napodobí dřevo i kámen. Skvělá do kuchyně, koupelny i obýváku.</> },
+    popis: <>Lepená i plovoucí. <strong>Odolná a voděodolná</strong>, věrně napodobí dřevo i kámen. Skvělá do kuchyně, koupelny i obýváku.</>,
+    podstranky: [['/sluzby/vinylova-podlaha/click', 'Zámkový vinyl (click)'], ['/sluzby/vinylova-podlaha/lepena', 'Lepený vinyl']] as [string, string][] },
   { slug: 'pvc-podlaha', klic: 'pvc' as const, title: 'PVC podlaha', emoji: '💧', query: PVC_PODLAHA_QUERY, barva: 'linear-gradient(160deg, #FF8800, #c66300)',
     popis: <><strong>Praktická a cenově dostupná.</strong> Příjemná na chůzi a snadno se udržuje — zvládne i každodenní provoz celé rodiny.</> },
   { slug: 'koberce', klic: 'koberce' as const, title: 'Koberce', emoji: '🧶', query: KOBERCOVA_PODLAHA_QUERY, barva: 'linear-gradient(160deg, var(--blue), #FF8800)',
@@ -58,6 +59,13 @@ export default async function TypyPodlah({ texty, uroven = 'h2' }: { texty?: Typ
           <div className="sluzby-dlazdice-obsah">
             <Nadpis><FormatovanyText value={texty?.[s.klic]?.nazev} fallback={s.title} /></Nadpis>
             <p><FormatovanyText value={texty?.[s.klic]?.popis} fallback={s.popis} /></p>
+            {'podstranky' in s && s.podstranky && (
+              <div className="sluzby-dlazdice-podstranky">
+                {s.podstranky.map(([href, label]) => (
+                  <Link key={href} href={href}>{label} →</Link>
+                ))}
+              </div>
+            )}
             <Link href={`/sluzby/${s.slug}`} className="btn-primary"><span><FormatovanyText vOdkazu value={texty?.tlacitkoProdukt} fallback="Zobrazit produkt" /></span></Link>
           </div>
         </div>
