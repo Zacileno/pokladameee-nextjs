@@ -41,6 +41,9 @@ export const VINYL_ISTRIP = [
   { emoji: '📍', text: 'MSK, Zlínský i Olomoucký kraj' },
 ]
 
+// stejná místnost nesmí být v galerii i v úvodní fotce; na stránce click nejsou fotky lepeného vinylu (Bruzovice)
+const bez = (fotky: RealizaceFoto[], vynechat: string[]) => fotky.filter(f => !vynechat.includes(f.soubor))
+
 const lepeneNapred = (fotky: RealizaceFoto[]) => [
   ...fotky.filter(f => f.soubor.includes('lepeny')),
   ...fotky.filter(f => !f.soubor.includes('lepeny')),
@@ -108,7 +111,7 @@ export const VINYL_CLICK: VinylPodstranka = {
     { nadpis: 'Pokládka s dilatací', text: 'Položíme podložku a lamely, u stěn a prahů necháme dilatační spáry podle pokynů výrobce.' },
     { nadpis: 'Lišty a úklid', text: 'Osadíme soklové a přechodové lišty, starou podlahu odvezeme a po sobě uklidíme.' },
   ],
-  galerie: REALIZACE.vinyl,
+  galerie: bez(REALIZACE.vinyl, ['vinyl-lepeny-bruzovice-1', 'vinyl-lepeny-bruzovice-2', 'vinyl-stanislavice-obyvak-2']),
   faq: [
     {
       otazka: 'Jaký je rozdíl mezi click vinylem a lepeným vinylem?',
@@ -200,7 +203,7 @@ export const VINYL_LEPENA: VinylPodstranka = {
     { nadpis: 'Pokládka a lepení', text: 'Vinyl celoplošně přilepíme lepidlem doporučeným výrobcem a přitlačíme, aby dokonale držel.' },
     { nadpis: 'Lišty a úklid', text: 'Osadíme soklové lišty, starou podlahu odvezeme a po sobě uklidíme.' },
   ],
-  galerie: lepeneNapred(REALIZACE.vinyl),
+  galerie: lepeneNapred(bez(REALIZACE.vinyl, ['vinyl-lepeny-bruzovice-2'])),
   faq: [
     {
       otazka: 'Jaký je rozdíl mezi lepeným vinylem a click vinylem?',
