@@ -70,7 +70,7 @@ export default async function VinylPodstrankaObsah({ p }: { p: VinylPodstranka }
         <div className="container">
           <div className="hero-sluzby-grid" style={{ paddingBottom: 64 }}>
             <div>
-              <nav aria-label="Drobečková navigace" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, fontSize: 13, color: 'rgba(255,255,255,0.6)', marginBottom: 16 }}>
+              <nav className="hero-drobecky" aria-label="Drobečková navigace" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, fontSize: 13, color: 'rgba(255,255,255,0.6)', marginBottom: 16 }}>
                 <a href="/" style={{ color: 'rgba(255,255,255,0.75)' }}>Domů</a>
                 <span>›</span>
                 <a href="/sluzby" style={{ color: 'rgba(255,255,255,0.75)' }}>Služby</a>

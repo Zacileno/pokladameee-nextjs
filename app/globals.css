@@ -924,3 +924,5 @@ a.kraj-mesto:hover { color: var(--orange); box-shadow: 0 4px 16px rgba(255,136,0
 /* tabulka „v kostce“ na podstránkách vinylu — na mobilu menší odsazení, aby se vešla i na 320 px */
 .v-kostce { padding: 32px; }
 @media (max-width: 480px) { .v-kostce { padding: 24px 18px; } }
+/* drobečková navigace v hero podstránek vinylu — na mobilu (přeskládaný hero) úplně nahoře, vycentrovaná */
+@media (max-width: 900px) { .hero-sluzby-grid > div:first-child > nav.hero-drobecky { order: -1; justify-content: center; } }
