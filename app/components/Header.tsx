@@ -21,7 +21,7 @@ type MenuPolozka = { href: string; label: string; claim: string; foto: string; s
 const SLUZBY_LINKS: MenuPolozka[] = [
   { href: '/sluzby/vinylova-podlaha', label: 'Vinylové podlahy', claim: 'Odolné a voděodolné. Dodáme i položíme.', foto: nahled('22ad582e01a613a73ccc5dd14193fe83fa3f5601-1536x1024.webp'), stitek: 'Nejoblíbenější',
     podlinky: [['/sluzby/vinylova-podlaha/click', 'Zámkový (click)'], ['/sluzby/vinylova-podlaha/lepena', 'Lepený']] },
-  { href: '/sluzby/pvc-podlaha', label: 'PVC podlahy', claim: 'Praktické a cenově dostupné. Pokládka v ceně.', foto: nahled('b51fe7bb57e1bf83d1e2f7523230511f3633792c-1536x1024.webp') },
+  { href: '/sluzby/pvc-podlaha', label: 'PVC podlahy', claim: 'Praktické a cenově dostupné. Pokládka v ceně.', foto: nahled('68ba9f6396b871804ba6b072a8bfa3126fa359fb-1600x1200.jpg') },
   { href: '/sluzby/drevena-podlaha', label: 'Dřevěné podlahy', claim: 'Přírodní a nadčasové. Od výběru po pokládku.', foto: nahled('1bcd89236c28bf04f39324688a44e01087457c74-1536x1024.webp') },
   { href: '/sluzby/koberce', label: 'Koberce', claim: 'Teplo a ticho v každé místnosti. Položíme.', foto: nahled('cf74fe43317a68e2023217f7ef1dee05c2d04805-5712x3213.webp') },
 ]
