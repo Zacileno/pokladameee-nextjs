@@ -71,7 +71,8 @@ export const VINYL_CLICK: VinylPodstranka = {
     { pojem: 'Způsob pokládky', hodnota: 'Plovoucí, lamely se spojují zámkem' },
     { pojem: 'Lepidlo', hodnota: 'Ne, pokládá se na vhodnou podložku' },
     { pojem: 'Konstrukční výška', hodnota: 'Vyšší než u lepeného vinylu (podlaha + podložka)' },
-    { pojem: 'Podklad', hodnota: 'Rovný, suchý a pevný' },
+    { pojem: 'Podklad', hodnota: 'Rovný, suchý a pevný (podle potřeby vyrovnáme samonivelační stěrkou)' },
+    { pojem: 'Těžký nábytek', hodnota: 'Nejde bodově zatížit, třeba vestavěnými skříněmi nebo kuchyňskou linkou' },
     { pojem: 'Podlahové topení', hodnota: 'U vhodných výrobků ano, podle podmínek výrobce' },
     { pojem: 'Kam se hodí', hodnota: 'Byty, rodinné domy i komerční prostory' },
   ],
@@ -92,6 +93,7 @@ export const VINYL_CLICK: VinylPodstranka = {
       'potřebujete co nejnižší konstrukční výšku, například kvůli dveřím',
       'chcete propojit velkou plochu nebo více místností bez přechodových lišt',
       'záleží vám na co nejtišším došlapu',
+      'na podlahu přijdou vestavěné skříně, kuchyňská linka nebo jiný těžký nábytek',
     ],
     odkazText: 'Více o lepeném vinylu',
     odkaz: '/sluzby/vinylova-podlaha/lepena',
@@ -107,7 +109,7 @@ export const VINYL_CLICK: VinylPodstranka = {
   krokyPodnadpis: 'Rychlá montáž stojí na dobré přípravě. Proto ji nevynecháváme.',
   kroky: [
     { nadpis: 'Zaměření zdarma', text: 'Do 48 hodin přijedeme, změříme místnosti a změříme rovinnost podkladu. Přivezeme vzorník a poradíme s výběrem.' },
-    { nadpis: 'Příprava podkladu', text: 'Odstraníme starou podlahu a podle potřeby podklad vyrovnáme, aby se lamely nehoupaly a zámky vydržely.' },
+    { nadpis: 'Příprava podkladu', text: 'Odstraníme starou podlahu a podle potřeby podklad vyrovnáme samonivelační stěrkou, aby se lamely nehoupaly a zámky vydržely.' },
     { nadpis: 'Pokládka s dilatací', text: 'Položíme podložku a lamely, u stěn a prahů necháme dilatační spáry podle pokynů výrobce.' },
     { nadpis: 'Lišty a úklid', text: 'Osadíme soklové a přechodové lišty, starou podlahu odvezeme a po sobě uklidíme.' },
   ],
@@ -135,7 +137,11 @@ export const VINYL_CLICK: VinylPodstranka = {
     },
     {
       otazka: 'Vyrovná SPC vinyl nerovný podklad?',
-      odpoved: 'Ne. I přes tuhé jádro SPC nebo rigidní podlaha sama o sobě nerovnosti podkladu nevyrovná. Pokud podklad není dostatečně rovný, mohou se dílce houpat, pružit a časem se poškodit zámky nebo hrany. Před pokládkou proto podklad vždy změříme a případně vyrovnáme.',
+      odpoved: 'Ne. I přes tuhé jádro SPC nebo rigidní podlaha sama o sobě nerovnosti podkladu nevyrovná. Pokud podklad není dostatečně rovný, mohou se dílce houpat, pružit a časem se poškodit zámky nebo hrany. Před pokládkou proto podklad vždy změříme a případně vyrovnáme samonivelační stěrkou.',
+    },
+    {
+      otazka: 'Můžu na click vinyl postavit kuchyňskou linku nebo vestavěné skříně?',
+      odpoved: 'Ne. SPC ani jiný zámkový vinyl nemůžete bodově zatížit. Plovoucí podlaha potřebuje volně pracovat a vestavěné skříně, kuchyňská linka nebo jiný hodně těžký nábytek by ji v tom omezily. Podlaha by se pak mohla vlnit a poškodit by se mohly zámky. Pokud s takovým nábytkem počítáte, poradíme vám na zaměření. Často je lepší volbou lepený vinyl.',
     },
   ],
 }
@@ -155,14 +161,16 @@ export const VINYL_LEPENA: VinylPodstranka = {
   uvodNadpis: 'Co je lepený vinyl?',
   uvodOdstavce: [
     'Lepený vinyl (označovaný také jako dry back) je tenká vinylová podlaha, která se celoplošně přilepí k podkladu speciálním lepidlem. Podlaha je s podkladem pevně spojená, takže má tichý a pevný došlap a velmi dobře vede teplo.',
-    'Protože je tenký, kopíruje každou nerovnost. Výsledek proto stojí na přípravě podkladu: broušení, penetraci a podle potřeby nivelaci. Tu u nás zajišťujeme jako součást realizace. Lepený vinyl je naše hlavní specializace a pracujeme s prémiovými kolekcemi od ověřených výrobců.',
+    'Protože je tenký, kopíruje každou nerovnost. Výsledek proto stojí na přípravě podkladu: broušení, penetraci a nivelaci. Nivelaci neděláme jen podle potřeby, ale vždy. Celou přípravu u nás zajišťujeme jako součást realizace. Lepený vinyl je naše hlavní specializace a pracujeme s prémiovými kolekcemi od ověřených výrobců.',
   ],
   vKostceNadpis: 'Lepený vinyl v kostce',
   vKostce: [
     { pojem: 'Způsob pokládky', hodnota: 'Celoplošně lepený k podkladu' },
     { pojem: 'Konstrukční výška', hodnota: 'Nízká, jen několik milimetrů' },
-    { pojem: 'Podklad', hodnota: 'Velmi rovný, suchý a pevný' },
-    { pojem: 'Podlahové topení', hodnota: 'Ano, u vybraných výrobků, s velmi dobrým přenosem tepla' },
+    { pojem: 'Podklad', hodnota: 'Velmi rovný, suchý a pevný, vždy ho vyrovnáme nivelací' },
+    { pojem: 'Podlahové topení', hodnota: 'Ano, prohřeje se rychleji a natáhne do sebe okolní teplotu (u vybraných výrobků)' },
+    { pojem: 'Výměna lamely', hodnota: 'Kdykoliv, bez rozebírání celé podlahy' },
+    { pojem: 'Voda', hodnota: 'Po zaschnutí lepidla je podlaha voděodolná' },
     { pojem: 'Velké plochy', hodnota: 'Bez přechodových lišt mezi místnostmi' },
     { pojem: 'Kam se hodí', hodnota: 'Obytné i komerční prostory' },
   ],
@@ -171,11 +179,12 @@ export const VINYL_LEPENA: VinylPodstranka = {
   kdyAno: {
     nadpis: 'Lepený vinyl je dobrá volba, když…',
     body: [
-      'máte podlahové topení a chcete co nejlepší přenos tepla',
+      'máte podlahové topení a chcete, aby se podlaha rychle prohřála',
       'potřebujete nízkou konstrukční výšku, třeba kvůli dveřím',
       'chcete propojit více místností bez přechodových lišt',
       'záleží vám na tichém a pevném došlapu',
       'jde o prostor s velkým provozem, třeba kancelář nebo obchod',
+      'chcete mít jistotu, že poškozenou lamelu půjde kdykoliv vyměnit',
     ],
   },
   kdyJinak: {
@@ -190,16 +199,18 @@ export const VINYL_LEPENA: VinylPodstranka = {
   },
   benefityNadpis: 'Proč zvolit lepený vinyl?',
   benefity: [
-    { emoji: '🏠', nadpis: 'Podlahové topení', text: 'Tenká lepená podlaha velmi dobře vede teplo (u vybraných výrobků)' },
+    { emoji: '🏠', nadpis: 'Podlahové topení', text: 'Prohřeje se rychleji a natáhne do sebe okolní teplotu (u vybraných výrobků)' },
     { emoji: '🔇', nadpis: 'Tichý došlap', text: 'Pevně spojená s podkladem, nezní dutě a nepruží' },
     { emoji: '📏', nadpis: 'Nízká výška', text: 'Jen několik milimetrů, často bez nutnosti zkracovat dveře' },
     { emoji: '🛡', nadpis: 'Dlouhá životnost', text: 'Vydrží i velký provoz, při dobrém podkladu na roky' },
+    { emoji: '🔨', nadpis: 'Výměna jedné lamely', text: 'Poškozenou lamelu jde kdykoliv vyměnit bez rozebírání celé podlahy' },
+    { emoji: '💧', nadpis: 'Voděodolná', text: 'Po zaschnutí lepidla je podlaha voděodolná' },
   ],
   krokyNadpis: 'Jak pokládáme lepený vinyl',
   krokyPodnadpis: 'U lepeného vinylu rozhoduje podklad. Proto mu věnujeme nejvíc času.',
   kroky: [
     { nadpis: 'Zaměření zdarma', text: 'Do 48 hodin přijedeme, změříme místnosti, zkontrolujeme podklad a přivezeme vzorník.' },
-    { nadpis: 'Příprava podkladu', text: 'Odstraníme starou podlahu, podklad přebrousíme, napenetrujeme a podle potřeby vyrovnáme nivelační stěrkou.' },
+    { nadpis: 'Příprava podkladu', text: 'Odstraníme starou podlahu, podklad přebrousíme, napenetrujeme a vždy vyrovnáme nivelační stěrkou.' },
     { nadpis: 'Pokládka a lepení', text: 'Vinyl celoplošně přilepíme lepidlem doporučeným výrobcem a přitlačíme, aby dokonale držel.' },
     { nadpis: 'Lišty a úklid', text: 'Osadíme soklové lišty, starou podlahu odvezeme a po sobě uklidíme.' },
   ],
@@ -207,11 +218,11 @@ export const VINYL_LEPENA: VinylPodstranka = {
   faq: [
     {
       otazka: 'Jaký je rozdíl mezi lepeným vinylem a click vinylem?',
-      odpoved: 'Lepený vinyl se celoplošně přilepí k podkladu, má nízkou konstrukční výšku, tichý došlap a velmi dobře vede teplo. Click vinyl se spojuje zámkem a pokládá se plovoucím způsobem na podložku. Je rychlejší na montáž, ale vyšší a potřebuje dilatace.',
+      odpoved: 'Lepený vinyl se celoplošně přilepí k podkladu, má nízkou konstrukční výšku, tichý došlap a velmi dobře vede teplo. Click vinyl se spojuje zámkem a pokládá se plovoucím způsobem na podložku. Je rychlejší na montáž, ale vyšší a potřebuje dilatace. U lepeného vinylu navíc jde poškozenou lamelu vyměnit bez rozebírání celé podlahy.',
     },
     {
       otazka: 'Jak dlouho trvá pokládka lepeného vinylu?',
-      odpoved: 'Samotná pokládka bývá otázkou jednoho dne. Příprava podkladu (demontáž staré krytiny, broušení, penetrace, případně nivelace) ale může trvat 1–4 dny podle jeho skutečného stavu, který se často naplno ukáže až po odstranění staré podlahy. Přesný harmonogram domluvíme na zaměření.',
+      odpoved: 'Samotná pokládka bývá otázkou jednoho dne. Příprava podkladu (demontáž staré krytiny, broušení, penetrace a nivelace) ale může trvat 1–4 dny podle jeho skutečného stavu, který se často naplno ukáže až po odstranění staré podlahy. Přesný harmonogram domluvíme na zaměření.',
     },
     {
       otazka: 'Kdy se dá po lepeném vinylu chodit a nastěhovat nábytek?',
@@ -219,15 +230,15 @@ export const VINYL_LEPENA: VinylPodstranka = {
     },
     {
       otazka: 'Hodí se lepený vinyl na podlahové topení?',
-      odpoved: 'Ano, u vybraných výrobků je to jedna z nejlepších voleb. Tenká lepená podlaha velmi dobře vede teplo. Vždy dodržujeme podmínky výrobce podlahy i lepidla, včetně vytápění podkladu před pokládkou.',
+      odpoved: 'Ano, u vybraných výrobků je to jedna z nejlepších voleb. Tenká lepená podlaha se prohřeje rychleji a natáhne do sebe okolní teplotu. Vždy dodržujeme podmínky výrobce podlahy i lepidla, včetně vytápění podkladu před pokládkou.',
     },
     {
       otazka: 'Je lepený vinyl vhodný do koupelny?',
-      odpoved: 'Vinylový materiál je odolný proti vlhkosti, to ale neznamená, že je vodotěsná celá hotová podlaha — voda se může dostat přes spoje, sokly nebo kolem potrubí. Vhodnost do koupelny proto vždy posuzujeme podle konkrétního výrobku a způsobu pokládky.',
+      odpoved: 'Ano. Po zaschnutí lepidla je lepená podlaha voděodolná, a proto ji pokládáme i do koupelen, kuchyní a předsíní. Voděodolná ale neznamená vodotěsná vana: voda, která zůstane dlouho stát, se může dostat kolem soklů nebo potrubí. Vhodnost do konkrétní koupelny posoudíme na zaměření.',
     },
     {
       otazka: 'Dá se lepený vinyl položit na starou dlažbu?',
-      odpoved: 'Často ano, pokud je dlažba pevná a dobře drží. Spáry je ale potřeba vystěrkovat, jinak by se po čase propsaly do vinylu. Vhodnost i rozsah přípravy posoudíme na zaměření.',
+      odpoved: 'Často ano, pokud je dlažba pevná a dobře drží. Podklad pak vždy přebrousíme, napenetrujeme a vyrovnáme nivelační stěrkou, aby se spáry po čase nepropsaly do vinylu. Vhodnost posoudíme na zaměření.',
     },
   ],
 }
