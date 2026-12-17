@@ -71,7 +71,7 @@ export const VINYL_CLICK: VinylPodstranka = {
     { pojem: 'Způsob pokládky', hodnota: 'Plovoucí, lamely se spojují zámkem' },
     { pojem: 'Lepidlo', hodnota: 'Ne, pokládá se na vhodnou podložku' },
     { pojem: 'Konstrukční výška', hodnota: 'Vyšší než u lepeného vinylu (podlaha + podložka)' },
-    { pojem: 'Podklad', hodnota: 'Rovný, suchý a pevný (podle potřeby vyrovnáme samonivelační stěrkou)' },
+    { pojem: 'Podklad', hodnota: 'Rovný, suchý a pevný (vždy ho vyrovnáme samonivelační stěrkou)' },
     { pojem: 'Těžký nábytek', hodnota: 'Nejde bodově zatížit, třeba vestavěnými skříněmi nebo kuchyňskou linkou' },
     { pojem: 'Podlahové topení', hodnota: 'U vhodných výrobků ano, podle podmínek výrobce' },
     { pojem: 'Kam se hodí', hodnota: 'Byty, rodinné domy i komerční prostory' },
@@ -109,7 +109,7 @@ export const VINYL_CLICK: VinylPodstranka = {
   krokyPodnadpis: 'Rychlá montáž stojí na dobré přípravě. Proto ji nevynecháváme.',
   kroky: [
     { nadpis: 'Zaměření zdarma', text: 'Do 48 hodin přijedeme, změříme místnosti a změříme rovinnost podkladu. Přivezeme vzorník a poradíme s výběrem.' },
-    { nadpis: 'Příprava podkladu', text: 'Odstraníme starou podlahu a podle potřeby podklad vyrovnáme samonivelační stěrkou, aby se lamely nehoupaly a zámky vydržely.' },
+    { nadpis: 'Příprava podkladu', text: 'Odstraníme starou podlahu a podklad vždy vyrovnáme samonivelační stěrkou, aby se lamely nehoupaly a zámky vydržely.' },
     { nadpis: 'Pokládka s dilatací', text: 'Položíme podložku a lamely, u stěn a prahů necháme dilatační spáry podle pokynů výrobce.' },
     { nadpis: 'Lišty a úklid', text: 'Osadíme soklové a přechodové lišty, starou podlahu odvezeme a po sobě uklidíme.' },
   ],
@@ -121,7 +121,7 @@ export const VINYL_CLICK: VinylPodstranka = {
     },
     {
       otazka: 'Jak dlouho trvá pokládka click vinylu?',
-      odpoved: 'Samotná pokládka bývá otázkou jednoho dne. Příprava podkladu (demontáž staré krytiny, případně vyrovnání) ale může trvat 1–4 dny podle jeho skutečného stavu, který se často naplno ukáže až po odstranění staré podlahy. Přesný harmonogram domluvíme na zaměření.',
+      odpoved: 'Samotná pokládka bývá otázkou jednoho dne. Příprava podkladu (demontáž staré krytiny a vyrovnání samonivelační stěrkou) ale může trvat 1–4 dny podle jeho skutečného stavu, který se často naplno ukáže až po odstranění staré podlahy. Přesný harmonogram domluvíme na zaměření.',
     },
     {
       otazka: 'Můžu click vinyl položit na starou podlahu?',
@@ -137,7 +137,7 @@ export const VINYL_CLICK: VinylPodstranka = {
     },
     {
       otazka: 'Vyrovná SPC vinyl nerovný podklad?',
-      odpoved: 'Ne. I přes tuhé jádro SPC nebo rigidní podlaha sama o sobě nerovnosti podkladu nevyrovná. Pokud podklad není dostatečně rovný, mohou se dílce houpat, pružit a časem se poškodit zámky nebo hrany. Před pokládkou proto podklad vždy změříme a případně vyrovnáme samonivelační stěrkou.',
+      odpoved: 'Ne. I přes tuhé jádro SPC nebo rigidní podlaha sama o sobě nerovnosti podkladu nevyrovná. Pokud podklad není dostatečně rovný, mohou se dílce houpat, pružit a časem se poškodit zámky nebo hrany. Před pokládkou proto podklad vždy vyrovnáme samonivelační stěrkou.',
     },
     {
       otazka: 'Můžu na click vinyl postavit kuchyňskou linku nebo vestavěné skříně?',
