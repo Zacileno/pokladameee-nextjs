@@ -163,9 +163,10 @@ export default async function Akce20Page() {
               {videoId ? (
                 <YouTubeVideo id={videoId} nazev="Akce 20 % — Pokládámeee" nahled={bannerObrazekUrl} pomer="1 / 1" />
               ) : (
-                <div className="bf-video-placeholder" style={{ aspectRatio: '1 / 1', position: 'relative', overflow: 'hidden' }}>
-                  <Image src={bannerObrazekUrl} alt="Letošní nadílka: Sleeeva 20 % na podlahové krytiny" fill unoptimized style={{ objectFit: 'cover', objectPosition: 'center' }} />
-                </div>
+                // Tlačítko „Vybrat podlahu“ je nakreslené v banneru, proto je odkazem celý obrázek
+                <a href="#bfprodukty" className="bf-video-placeholder" style={{ aspectRatio: '1 / 1', position: 'relative', overflow: 'hidden' }}>
+                  <Image src={bannerObrazekUrl} alt="Letošní nadílka: Sleeeva 20 % na podlahové krytiny – vybrat podlahu" fill unoptimized style={{ objectFit: 'cover', objectPosition: 'center' }} />
+                </a>
               )}
 
               <div>
